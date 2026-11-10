@@ -1,0 +1,8 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+Pillow>=10.0
+requests>=2.31
+opencv-python>=4.9
+# Apple Silicon local model backend, same as DeepSurveillanceLocal
+mlx-vlm>=0.7.12

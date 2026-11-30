@@ -39,8 +39,10 @@ CANVAS_W, CANVAS_H = 1280, 720
 MONTAGE_MAX_FRAMES = 12
 
 MLX_MODELS = [
-    "mlx-community/Qwen3-VL-8B-Instruct-8bit",
+    "mlx-community/Qwen3-VL-32B-Instruct-4bit",
     "mlx-community/Qwen3-VL-8B-Instruct-bf16",
+    "mlx-community/Qwen3-VL-8B-Instruct-8bit",
+    "mlx-community/Qwen3-VL-32B-Instruct-8bit",
     "OpenGVLab/InternVL3_5-8B-HF",
     "mlx-community/Qwen2.5-VL-3B-Instruct-8bit",   # better quality, ~3.5GB
     "mlx-community/Qwen3-VL-4B-Instruct-8bit",
@@ -151,9 +153,8 @@ def _instruction(guidance: str, prompts: list[str], n: int, window_seconds: floa
         lines.append(guidance.strip())
     lines.append("You are analyzing a soccer match. " + context)
     lines.append(
-        "Evaluate each event using the title and detection description exactly as supplied. Do not add hidden event-specific "
-        "criteria or override the user's description. Use the full frame sequence and only the supplied visual frames; audio is "
-        "not supplied. If the described event is not supported by the frames, return NONE."
+        "Follow the pass-specific instructions below when deciding whether a condition matches. Do not invent visual "
+        "evidence or use audio, which is not supplied. Use the full frame sequence and only the supplied visual frames."
     )
     lines.append("Check each condition independently:")
     for i, p in enumerate(prompts, 1):
@@ -166,7 +167,8 @@ def _instruction(guidance: str, prompts: list[str], n: int, window_seconds: floa
         "Reply in exactly this three-line format:\n"
         "MATCHED: <comma-separated condition numbers, or NONE>\n"
         "FRAME: <each matched condition number=montage frame number with clearest evidence, e.g. 1=6, 3=9; or NONE>\n"
-        "REASON: <brief visual evidence, max 20 words>"
+        "REASON: <each matched condition number=brief event type and visible action, separated by semicolons; or NONE>\n"
+        "Example: 1=Likely goal: shot appears to enter; 2=Goalkeeper saves shot. Keep each description short."
     )
     return "\n".join(lines)
 
@@ -190,7 +192,7 @@ def _parse_multi(text: str, prompts: list[str],
                  frame_times: list[float] | None = None) -> dict:
     text = (text or "").strip()
     lines = text.splitlines()
-    matched, reason, timestamps = [], "", {}
+    matched, reason, timestamps, reasons = [], "", {}, {}
     matched_line = -1
     for idx, ln in enumerate(lines):
         m = re.search(r"MATCHED\s*:\s*(.*)", ln, re.I)
@@ -210,7 +212,15 @@ def _parse_multi(text: str, prompts: list[str],
                     timestamps[prompts[k - 1]] = frame_times[frame_index]
         rm = re.search(r"REASON\s*:\s*(.*)", ln, re.I)
         if rm:
-            reason = rm.group(1).strip()
+            payload = rm.group(1).strip()
+            for entry in re.finditer(
+                    r"(?:^|[;,]\s*)(\d+)\s*[:=]\s*(.*?)(?=(?:[;,]\s*\d+\s*[:=])|$)",
+                    payload):
+                k, description = int(entry.group(1)), entry.group(2).strip()
+                if 1 <= k <= len(prompts) and description:
+                    reasons[prompts[k - 1]] = description[:200]
+            if not reasons:
+                reason = payload
             break
     matched = list(dict.fromkeys(matched))   # dedupe, keep order
     if not reason:
@@ -218,8 +228,10 @@ def _parse_multi(text: str, prompts: list[str],
             line.strip() for line in lines[matched_line + 1:]
             if line.strip() and not re.match(r"\s*(?:FRAME|REASON)\s*:", line, re.I)
         )[:200] if matched_line >= 0 else text[:200]
+    if not reason and reasons:
+        reason = next(iter(reasons.values()))
     return {"alert": bool(matched), "matched": matched,
-            "reason": reason,
+            "reason": reason, "reasons": reasons,
             "timestamps": timestamps, "description": text[:300]}
 
 
@@ -233,7 +245,29 @@ def _mlx_get(name: str):
     with _mlx_load_lock:
         if name not in _mlx_models:
             from mlx_vlm import load
-            _mlx_models[name] = load(name)
+            if name == "OpenGVLab/InternVL3_5-8B-HF":
+                # This upstream checkpoint omits Qwen3's tie_word_embeddings
+                # field, which mlx-vlm currently requires in text_config.
+                # Defaulting it to Qwen3's untied setting fixes the config in
+                # memory without modifying the shared Hugging Face cache.
+                import mlx_vlm.utils as mlx_utils
+
+                original_load_config = mlx_utils.load_config
+
+                def load_config_with_qwen3_default(*args, **kwargs):
+                    config = original_load_config(*args, **kwargs)
+                    text_config = config.get("text_config") if config.get("model_type") == "internvl" else None
+                    if isinstance(text_config, dict):
+                        text_config.setdefault("tie_word_embeddings", False)
+                    return config
+
+                mlx_utils.load_config = load_config_with_qwen3_default
+                try:
+                    _mlx_models[name] = load(name)
+                finally:
+                    mlx_utils.load_config = original_load_config
+            else:
+                _mlx_models[name] = load(name)
         return _mlx_models[name]
 
 
@@ -342,3 +376,18 @@ def analyze(model_name: str, frames: list[Image.Image], guidance: str,
         return {"alert": False, "matched": [], "reason": "",
                 "description": "", "degenerate": True}
     return _parse_multi(raw, prompts, used_frame_times)
+
+
+def ask(model_name: str, frames: list[Image.Image], question: str,
+        max_tokens: int = 192) -> str:
+    """Ask one direct visual question without imposing the structured alert format."""
+    if not frames:
+        return ""
+    gen = _ollama_generate if BACKEND == "ollama" else _mlx_generate
+    raw = ""
+    for count in (MONTAGE_MAX_FRAMES, 6, 1):
+        indexes = even_indices(len(frames), count)
+        raw = gen(model_name, [frames[i] for i in indexes], question, max_tokens)
+        if not _is_degenerate(raw):
+            break
+    return str(raw or "").strip()

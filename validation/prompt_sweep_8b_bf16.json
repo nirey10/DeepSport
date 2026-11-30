@@ -1,0 +1,144 @@
+{
+  "model": "mlx-community/Qwen3-VL-8B-Instruct-bf16",
+  "question": "Review the entire 30-second soccer sequence as one event-search pass.\nDecide whether it contains a plausible candidate for any of these events:\n1. A goal or likely goal: a shot appears to enter the actual goal, including when\n   the tiny ball is briefly hidden but its trajectory and the immediate sequence\n   support that it went in.\n2. A shot that hits the goal post or crossbar.\n3. A goalkeeper save or deflection of a shot.\n\nThis is candidate discovery, so include a plausible event when the exact outcome\nis unclear. Look for a shot or ball moving toward the goal together with a\ngoalkeeper reaction, a ball changing direction at the frame, or an immediate\ngoal response. Do not count routine passes, crosses, player movement near goal,\nor a shot that clearly misses. Player reactions alone are not enough.\n\nAnswer in this format:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / uncertain / none\nTIME: approximate clip time in seconds, or none\nEVIDENCE: brief visible sequence supporting the decision",
+  "results": [
+    {
+      "clip_id": "goal_01_01m24s",
+      "label": "positive",
+      "event_type": "goal",
+      "model": "mlx-community/Qwen3-VL-8B-Instruct-bf16",
+      "frames": 12,
+      "frame_times": [
+        0.0,
+        2.5025,
+        5.5055000000000005,
+        8.008000000000001,
+        10.5105,
+        13.5135,
+        16.016000000000002,
+        18.985633333333332,
+        21.488133333333334,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "question": "Review the entire 30-second soccer sequence as one event-search pass.\nDecide whether it contains a plausible candidate for any of these events:\n1. A goal or likely goal: a shot appears to enter the actual goal, including when\n   the tiny ball is briefly hidden but its trajectory and the immediate sequence\n   support that it went in.\n2. A shot that hits the goal post or crossbar.\n3. A goalkeeper save or deflection of a shot.\n\nThis is candidate discovery, so include a plausible event when the exact outcome\nis unclear. Look for a shot or ball moving toward the goal together with a\ngoalkeeper reaction, a ball changing direction at the frame, or an immediate\ngoal response. Do not count routine passes, crosses, player movement near goal,\nor a shot that clearly misses. Player reactions alone are not enough.\n\nAnswer in this format:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / uncertain / none\nTIME: approximate clip time in seconds, or none\nEVIDENCE: brief visible sequence supporting the decision",
+      "answer": "CANDIDATE: YES\nTYPE: uncertain\nTIME: 18.99s\nEVIDENCE: In frame 8 (18.99s), a player in a blue jersey is seen taking a shot toward the goal. The ball is visible in mid-flight, heading toward the goal area. The goalkeeper is diving to his right in an attempt to save it. The ball is obscured by the goalkeeper\u2019s body in the next frame (frame 9, 21.49s), but the trajectory and the goalkeeper\u2019s reaction strongly suggest a shot on goal that may have gone in, been blocked, or deflected. The outcome is unclear due to the ball being hidden, making this an uncertain event."
+    },
+    {
+      "clip_id": "post_01_03m20s",
+      "label": "positive",
+      "event_type": "shot_hit_post",
+      "model": "mlx-community/Qwen3-VL-8B-Instruct-bf16",
+      "frames": 12,
+      "frame_times": [
+        0.0,
+        2.5358666666666667,
+        5.538866666666667,
+        8.008000000000001,
+        10.477133333333335,
+        13.480133333333335,
+        15.982633333333336,
+        19.019000000000002,
+        21.5215,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "question": "Review the entire 30-second soccer sequence as one event-search pass.\nDecide whether it contains a plausible candidate for any of these events:\n1. A goal or likely goal: a shot appears to enter the actual goal, including when\n   the tiny ball is briefly hidden but its trajectory and the immediate sequence\n   support that it went in.\n2. A shot that hits the goal post or crossbar.\n3. A goalkeeper save or deflection of a shot.\n\nThis is candidate discovery, so include a plausible event when the exact outcome\nis unclear. Look for a shot or ball moving toward the goal together with a\ngoalkeeper reaction, a ball changing direction at the frame, or an immediate\ngoal response. Do not count routine passes, crosses, player movement near goal,\nor a shot that clearly misses. Player reactions alone are not enough.\n\nAnswer in this format:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / uncertain / none\nTIME: approximate clip time in seconds, or none\nEVIDENCE: brief visible sequence supporting the decision",
+      "answer": "CANDIDATE: YES\nTYPE: uncertain\nTIME: 21.52s\nEVIDENCE: In frame 9 (21.52s), a player in a blue jersey is seen taking a shot on goal. The ball is visible in mid-air, moving toward the goal. The goalkeeper is diving to his right in an attempt to save it. The ball is briefly obscured by the goalkeeper's body in the next frame (frame 10, 23.99s), but its trajectory suggests it may have entered the goal. The goalkeeper\u2019s dive and the ball\u2019s disappearance behind him create uncertainty about whether the shot was saved or scored. This meets the criteria for an uncertain goal event."
+    },
+    {
+      "clip_id": "goal_02_04m50s",
+      "label": "positive",
+      "event_type": "goal",
+      "model": "mlx-community/Qwen3-VL-8B-Instruct-bf16",
+      "frames": 12,
+      "frame_times": [
+        0.0,
+        2.5025,
+        5.5055000000000005,
+        8.008000000000001,
+        10.5105,
+        13.5135,
+        16.016000000000002,
+        18.985633333333332,
+        21.488133333333334,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "question": "Review the entire 30-second soccer sequence as one event-search pass.\nDecide whether it contains a plausible candidate for any of these events:\n1. A goal or likely goal: a shot appears to enter the actual goal, including when\n   the tiny ball is briefly hidden but its trajectory and the immediate sequence\n   support that it went in.\n2. A shot that hits the goal post or crossbar.\n3. A goalkeeper save or deflection of a shot.\n\nThis is candidate discovery, so include a plausible event when the exact outcome\nis unclear. Look for a shot or ball moving toward the goal together with a\ngoalkeeper reaction, a ball changing direction at the frame, or an immediate\ngoal response. Do not count routine passes, crosses, player movement near goal,\nor a shot that clearly misses. Player reactions alone are not enough.\n\nAnswer in this format:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / uncertain / none\nTIME: approximate clip time in seconds, or none\nEVIDENCE: brief visible sequence supporting the decision",
+      "answer": "CANDIDATE: YES\nTYPE: uncertain\nTIME: 26.99s\nEVIDENCE: In frame 11 (26.99s), a player in yellow is seen taking a shot toward the goal. The ball is visible in mid-air, heading toward the goal area. In frame 12 (29.50s), the ball is no longer visible near the goal, and a player in blue is seen near the goal line, possibly reacting to a goal or a deflection. The goalkeeper is not clearly visible reacting, and the ball's final fate is ambiguous \u2014 it could have gone in, hit the post or crossbar, or been deflected. The sequence shows a clear shot attempt followed by a lack of visible ball in the goal area and a player reacting near the goal, making the outcome uncertain."
+    },
+    {
+      "clip_id": "negative_01_00m30s",
+      "label": "negative",
+      "event_type": "none",
+      "model": "mlx-community/Qwen3-VL-8B-Instruct-bf16",
+      "frames": 12,
+      "frame_times": [
+        0.0,
+        2.5025,
+        5.5055000000000005,
+        8.008000000000001,
+        10.5105,
+        13.5135,
+        16.016000000000002,
+        18.985633333333332,
+        21.488133333333334,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "question": "Review the entire 30-second soccer sequence as one event-search pass.\nDecide whether it contains a plausible candidate for any of these events:\n1. A goal or likely goal: a shot appears to enter the actual goal, including when\n   the tiny ball is briefly hidden but its trajectory and the immediate sequence\n   support that it went in.\n2. A shot that hits the goal post or crossbar.\n3. A goalkeeper save or deflection of a shot.\n\nThis is candidate discovery, so include a plausible event when the exact outcome\nis unclear. Look for a shot or ball moving toward the goal together with a\ngoalkeeper reaction, a ball changing direction at the frame, or an immediate\ngoal response. Do not count routine passes, crosses, player movement near goal,\nor a shot that clearly misses. Player reactions alone are not enough.\n\nAnswer in this format:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / uncertain / none\nTIME: approximate clip time in seconds, or none\nEVIDENCE: brief visible sequence supporting the decision",
+      "answer": "CANDIDATE: YES\nTYPE: goal\nTIME: 29.50s\nEVIDENCE: In frame 12 (29.50s), a player in yellow is seen running toward the goal area with the ball, and the goalkeeper is diving to the right. The ball appears to have entered the goal net, and the player\u2019s forward motion and the goalkeeper\u2019s reaction suggest a successful goal. The ball is not visible in the net, but the trajectory and player reaction strongly imply a goal."
+    },
+    {
+      "clip_id": "negative_02_02m00s",
+      "label": "negative",
+      "event_type": "none",
+      "model": "mlx-community/Qwen3-VL-8B-Instruct-bf16",
+      "frames": 12,
+      "frame_times": [
+        0.0,
+        2.5025,
+        5.5055000000000005,
+        8.008000000000001,
+        10.5105,
+        13.5135,
+        16.016000000000002,
+        18.985633333333332,
+        21.488133333333334,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "question": "Review the entire 30-second soccer sequence as one event-search pass.\nDecide whether it contains a plausible candidate for any of these events:\n1. A goal or likely goal: a shot appears to enter the actual goal, including when\n   the tiny ball is briefly hidden but its trajectory and the immediate sequence\n   support that it went in.\n2. A shot that hits the goal post or crossbar.\n3. A goalkeeper save or deflection of a shot.\n\nThis is candidate discovery, so include a plausible event when the exact outcome\nis unclear. Look for a shot or ball moving toward the goal together with a\ngoalkeeper reaction, a ball changing direction at the frame, or an immediate\ngoal response. Do not count routine passes, crosses, player movement near goal,\nor a shot that clearly misses. Player reactions alone are not enough.\n\nAnswer in this format:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / uncertain / none\nTIME: approximate clip time in seconds, or none\nEVIDENCE: brief visible sequence supporting the decision",
+      "answer": "CANDIDATE: YES\nTYPE: uncertain\nTIME: 8.01s\nEVIDENCE: In frame 4 (8.01s), a player in a white jersey is seen taking a shot toward the goal. The ball is visible near the goal line, partially obscured by the goalpost, and the goalkeeper is diving to his right in an attempt to save it. The ball\u2019s trajectory and the goalkeeper\u2019s reaction suggest a high chance of a goal, but it is not definitively confirmed whether the ball entered the net or hit the post/crossbar. The subsequent frames (5-6) show players reacting, but the ball is not clearly visible, making the outcome uncertain."
+    },
+    {
+      "clip_id": "negative_03_03m50s",
+      "label": "negative",
+      "event_type": "none",
+      "model": "mlx-community/Qwen3-VL-8B-Instruct-bf16",
+      "frames": 12,
+      "frame_times": [
+        0.0,
+        2.5025,
+        5.5055000000000005,
+        8.008000000000001,
+        10.5105,
+        13.5135,
+        16.016000000000002,
+        18.985633333333332,
+        21.488133333333334,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "question": "Review the entire 30-second soccer sequence as one event-search pass.\nDecide whether it contains a plausible candidate for any of these events:\n1. A goal or likely goal: a shot appears to enter the actual goal, including when\n   the tiny ball is briefly hidden but its trajectory and the immediate sequence\n   support that it went in.\n2. A shot that hits the goal post or crossbar.\n3. A goalkeeper save or deflection of a shot.\n\nThis is candidate discovery, so include a plausible event when the exact outcome\nis unclear. Look for a shot or ball moving toward the goal together with a\ngoalkeeper reaction, a ball changing direction at the frame, or an immediate\ngoal response. Do not count routine passes, crosses, player movement near goal,\nor a shot that clearly misses. Player reactions alone are not enough.\n\nAnswer in this format:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / uncertain / none\nTIME: approximate clip time in seconds, or none\nEVIDENCE: brief visible sequence supporting the decision",
+      "answer": "CANDIDATE: YES\nTYPE: uncertain\nTIME: 29.50s\nEVIDENCE: In frame 12 (29.50s), a player in yellow is seen near the goal area, seemingly having just taken a shot. The ball is not visible in the frame, but the player's posture and direction suggest a shot was taken. The goalkeeper is diving or reacting, and the ball\u2019s trajectory is not visible. There is no clear evidence of the ball entering the net or hitting the post/crossbar, but the combination of a shot being taken, the goalkeeper\u2019s reaction, and the absence of the ball in the frame creates an uncertain but plausible goal-scoring event."
+    }
+  ]
+}

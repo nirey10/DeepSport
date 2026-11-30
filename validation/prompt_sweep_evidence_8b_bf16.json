@@ -1,0 +1,132 @@
+{
+  "model": "mlx-community/Qwen3-VL-8B-Instruct-bf16",
+  "question": "Search the full 30-second soccer sequence for these target events.\nBe lenient about a tiny or briefly hidden ball, but decide based on the sequence:\n\n- Goal: the ball's path and nearby frames support that it went between the posts\n  and into the goal, even if the exact line crossing is hard to see.\n- Post/crossbar: the ball reaches the goal frame and visibly rebounds or changes\n  direction at the point of contact.\n- Goalkeeper save/deflection: the ball reaches the goalkeeper and is blocked,\n  caught, or visibly changes direction.\n\nA shot toward goal by itself is not enough. Do not infer an event from a dive,\nplayer position, or a ball disappearing without related ball movement in nearby\nframes. Return YES if at least one target event is supported; otherwise NO.\nFor YES, give the earliest sampled frame that supports the event and copy its\ntimestamp exactly from the map.\n\nReturn:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / none\nFRAME: number, or NONE\nTIME: mapped timestamp, or NONE\nEVIDENCE: brief visible sequence",
+  "results": [
+    {
+      "clip_id": "goal_01_01m24s",
+      "label": "positive",
+      "event_type": "goal",
+      "frame_times": [
+        0.0,
+        2.5025,
+        5.5055000000000005,
+        8.008000000000001,
+        10.5105,
+        13.5135,
+        16.016000000000002,
+        18.985633333333332,
+        21.488133333333334,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "question": "Search the full 30-second soccer sequence for these target events.\nBe lenient about a tiny or briefly hidden ball, but decide based on the sequence:\n\n- Goal: the ball's path and nearby frames support that it went between the posts\n  and into the goal, even if the exact line crossing is hard to see.\n- Post/crossbar: the ball reaches the goal frame and visibly rebounds or changes\n  direction at the point of contact.\n- Goalkeeper save/deflection: the ball reaches the goalkeeper and is blocked,\n  caught, or visibly changes direction.\n\nA shot toward goal by itself is not enough. Do not infer an event from a dive,\nplayer position, or a ball disappearing without related ball movement in nearby\nframes. Return YES if at least one target event is supported; otherwise NO.\nFor YES, give the earliest sampled frame that supports the event and copy its\ntimestamp exactly from the map.\n\nReturn:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / none\nFRAME: number, or NONE\nTIME: mapped timestamp, or NONE\nEVIDENCE: brief visible sequence",
+      "answer": "CANDIDATE: NO\nTYPE: none\nFRAME: NONE\nTIME: NONE\nEVIDENCE: None of the frames show a clear goal, post/crossbar contact, or goalkeeper save. The ball is not consistently visible in the sequence, and no definitive event meeting the criteria is supported."
+    },
+    {
+      "clip_id": "post_01_03m20s",
+      "label": "positive",
+      "event_type": "shot_hit_post",
+      "frame_times": [
+        0.0,
+        2.5358666666666667,
+        5.538866666666667,
+        8.008000000000001,
+        10.477133333333335,
+        13.480133333333335,
+        15.982633333333336,
+        19.019000000000002,
+        21.5215,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "question": "Search the full 30-second soccer sequence for these target events.\nBe lenient about a tiny or briefly hidden ball, but decide based on the sequence:\n\n- Goal: the ball's path and nearby frames support that it went between the posts\n  and into the goal, even if the exact line crossing is hard to see.\n- Post/crossbar: the ball reaches the goal frame and visibly rebounds or changes\n  direction at the point of contact.\n- Goalkeeper save/deflection: the ball reaches the goalkeeper and is blocked,\n  caught, or visibly changes direction.\n\nA shot toward goal by itself is not enough. Do not infer an event from a dive,\nplayer position, or a ball disappearing without related ball movement in nearby\nframes. Return YES if at least one target event is supported; otherwise NO.\nFor YES, give the earliest sampled frame that supports the event and copy its\ntimestamp exactly from the map.\n\nReturn:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / none\nFRAME: number, or NONE\nTIME: mapped timestamp, or NONE\nEVIDENCE: brief visible sequence",
+      "answer": "CANDIDATE: NO\nTYPE: none\nFRAME: NONE\nTIME: NONE\nEVIDENCE: None of the sampled frames show a goal, post/crossbar contact, or goalkeeper save. The ball is not clearly visible in many frames, and no sequence supports a definitive event meeting the criteria."
+    },
+    {
+      "clip_id": "goal_02_04m50s",
+      "label": "positive",
+      "event_type": "goal",
+      "frame_times": [
+        0.0,
+        2.5025,
+        5.5055000000000005,
+        8.008000000000001,
+        10.5105,
+        13.5135,
+        16.016000000000002,
+        18.985633333333332,
+        21.488133333333334,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "question": "Search the full 30-second soccer sequence for these target events.\nBe lenient about a tiny or briefly hidden ball, but decide based on the sequence:\n\n- Goal: the ball's path and nearby frames support that it went between the posts\n  and into the goal, even if the exact line crossing is hard to see.\n- Post/crossbar: the ball reaches the goal frame and visibly rebounds or changes\n  direction at the point of contact.\n- Goalkeeper save/deflection: the ball reaches the goalkeeper and is blocked,\n  caught, or visibly changes direction.\n\nA shot toward goal by itself is not enough. Do not infer an event from a dive,\nplayer position, or a ball disappearing without related ball movement in nearby\nframes. Return YES if at least one target event is supported; otherwise NO.\nFor YES, give the earliest sampled frame that supports the event and copy its\ntimestamp exactly from the map.\n\nReturn:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / none\nFRAME: number, or NONE\nTIME: mapped timestamp, or NONE\nEVIDENCE: brief visible sequence",
+      "answer": "CANDIDATE: NO\nTYPE: none\nFRAME: NONE\nTIME: NONE\nEVIDENCE: None of the sampled frames show clear evidence of a goal, post/crossbar contact, or goalkeeper save. The ball is not consistently visible or clearly tracked through a sequence that would confirm any of these events. Players are seen moving and interacting, but no definitive goal-scoring event or its aftermath is supported by the ball's path and frame-to-frame changes."
+    },
+    {
+      "clip_id": "negative_01_00m30s",
+      "label": "negative",
+      "event_type": "none",
+      "frame_times": [
+        0.0,
+        2.5025,
+        5.5055000000000005,
+        8.008000000000001,
+        10.5105,
+        13.5135,
+        16.016000000000002,
+        18.985633333333332,
+        21.488133333333334,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "question": "Search the full 30-second soccer sequence for these target events.\nBe lenient about a tiny or briefly hidden ball, but decide based on the sequence:\n\n- Goal: the ball's path and nearby frames support that it went between the posts\n  and into the goal, even if the exact line crossing is hard to see.\n- Post/crossbar: the ball reaches the goal frame and visibly rebounds or changes\n  direction at the point of contact.\n- Goalkeeper save/deflection: the ball reaches the goalkeeper and is blocked,\n  caught, or visibly changes direction.\n\nA shot toward goal by itself is not enough. Do not infer an event from a dive,\nplayer position, or a ball disappearing without related ball movement in nearby\nframes. Return YES if at least one target event is supported; otherwise NO.\nFor YES, give the earliest sampled frame that supports the event and copy its\ntimestamp exactly from the map.\n\nReturn:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / none\nFRAME: number, or NONE\nTIME: mapped timestamp, or NONE\nEVIDENCE: brief visible sequence",
+      "answer": "CANDIDATE: NO\nTYPE: none\nFRAME: NONE\nTIME: NONE\nEVIDENCE: None of the sampled frames show a clear goal, post/crossbar contact, or goalkeeper save. The ball is not consistently visible or clearly moving toward the goal in a way that would support any of these events. In frames 11 and 12, a player in blue is near the goal area, but the ball is not visible in those frames, and there is no evidence of a shot, rebound, or save."
+    },
+    {
+      "clip_id": "negative_02_02m00s",
+      "label": "negative",
+      "event_type": "none",
+      "frame_times": [
+        0.0,
+        2.5025,
+        5.5055000000000005,
+        8.008000000000001,
+        10.5105,
+        13.5135,
+        16.016000000000002,
+        18.985633333333332,
+        21.488133333333334,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "question": "Search the full 30-second soccer sequence for these target events.\nBe lenient about a tiny or briefly hidden ball, but decide based on the sequence:\n\n- Goal: the ball's path and nearby frames support that it went between the posts\n  and into the goal, even if the exact line crossing is hard to see.\n- Post/crossbar: the ball reaches the goal frame and visibly rebounds or changes\n  direction at the point of contact.\n- Goalkeeper save/deflection: the ball reaches the goalkeeper and is blocked,\n  caught, or visibly changes direction.\n\nA shot toward goal by itself is not enough. Do not infer an event from a dive,\nplayer position, or a ball disappearing without related ball movement in nearby\nframes. Return YES if at least one target event is supported; otherwise NO.\nFor YES, give the earliest sampled frame that supports the event and copy its\ntimestamp exactly from the map.\n\nReturn:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / none\nFRAME: number, or NONE\nTIME: mapped timestamp, or NONE\nEVIDENCE: brief visible sequence",
+      "answer": "CANDIDATE: NO\nTYPE: none\nFRAME: NONE\nTIME: NONE\nEVIDENCE: None of the frames show the ball entering the goal, hitting the post or crossbar, or being saved by the goalkeeper. The ball is visible in several frames (e.g., 4, 7, 11), but no clear goal-scoring event or interaction with goal equipment is supported by the sequence."
+    },
+    {
+      "clip_id": "negative_03_03m50s",
+      "label": "negative",
+      "event_type": "none",
+      "frame_times": [
+        0.0,
+        2.5025,
+        5.5055000000000005,
+        8.008000000000001,
+        10.5105,
+        13.5135,
+        16.016000000000002,
+        18.985633333333332,
+        21.488133333333334,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "question": "Search the full 30-second soccer sequence for these target events.\nBe lenient about a tiny or briefly hidden ball, but decide based on the sequence:\n\n- Goal: the ball's path and nearby frames support that it went between the posts\n  and into the goal, even if the exact line crossing is hard to see.\n- Post/crossbar: the ball reaches the goal frame and visibly rebounds or changes\n  direction at the point of contact.\n- Goalkeeper save/deflection: the ball reaches the goalkeeper and is blocked,\n  caught, or visibly changes direction.\n\nA shot toward goal by itself is not enough. Do not infer an event from a dive,\nplayer position, or a ball disappearing without related ball movement in nearby\nframes. Return YES if at least one target event is supported; otherwise NO.\nFor YES, give the earliest sampled frame that supports the event and copy its\ntimestamp exactly from the map.\n\nReturn:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / none\nFRAME: number, or NONE\nTIME: mapped timestamp, or NONE\nEVIDENCE: brief visible sequence",
+      "answer": "CANDIDATE: NO\nTYPE: none\nFRAME: NONE\nTIME: NONE\nEVIDENCE: None of the sampled frames show a clear goal, post/crossbar contact, or goalkeeper save. The ball is not consistently visible in any frame, and no sequence of frames supports a shot on goal that results in a goal, rebound, or save. The players are scattered across the field, but no clear trajectory toward the goal or interaction with the goal area is evident."
+    }
+  ]
+}

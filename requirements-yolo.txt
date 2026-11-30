@@ -1,0 +1,2 @@
+# Optional YOLO ball-detection feature; install after requirements.txt.
+ultralytics>=8.3.0

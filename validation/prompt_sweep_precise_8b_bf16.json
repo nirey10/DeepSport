@@ -1,0 +1,132 @@
+{
+  "model": "mlx-community/Qwen3-VL-8B-Instruct-bf16",
+  "question": "Inspect the 12 sampled frames as one chronological 30-second sequence.\nDoes any frame sequence show a plausible candidate for a goal, a shot hitting the\npost/crossbar, or a goalkeeper saving/deflecting a shot?\n\nCount a candidate only when the ball's visible path toward the goal is supported\nby a nearby frame showing it entering the goal, contacting the frame, or being\nsaved/deflected. An unclear outcome may still be a candidate if those frames show\nthe ball approaching the goal and the relevant contact/reaction. Do not infer an\nevent from a player pose, goalkeeper movement, or a ball merely disappearing.\nDo not count routine play or shots clearly wide.\n\nIf YES, give the exact numbered montage frame(s) that show the evidence and copy\nthe corresponding timestamp from the supplied map. Do not estimate frame numbers\nor timestamps. If the evidence is not in the supplied frames, answer NO.\n\nReturn exactly:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / uncertain / none\nEVIDENCE_FRAME: frame number(s), or none\nTIME: timestamp copied from the map, or none\nEVIDENCE: one short description tied to those frames",
+  "results": [
+    {
+      "clip_id": "goal_01_01m24s",
+      "label": "positive",
+      "event_type": "goal",
+      "frame_times": [
+        0.0,
+        2.5025,
+        5.5055000000000005,
+        8.008000000000001,
+        10.5105,
+        13.5135,
+        16.016000000000002,
+        18.985633333333332,
+        21.488133333333334,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "question": "Inspect the 12 sampled frames as one chronological 30-second sequence.\nDoes any frame sequence show a plausible candidate for a goal, a shot hitting the\npost/crossbar, or a goalkeeper saving/deflecting a shot?\n\nCount a candidate only when the ball's visible path toward the goal is supported\nby a nearby frame showing it entering the goal, contacting the frame, or being\nsaved/deflected. An unclear outcome may still be a candidate if those frames show\nthe ball approaching the goal and the relevant contact/reaction. Do not infer an\nevent from a player pose, goalkeeper movement, or a ball merely disappearing.\nDo not count routine play or shots clearly wide.\n\nIf YES, give the exact numbered montage frame(s) that show the evidence and copy\nthe corresponding timestamp from the supplied map. Do not estimate frame numbers\nor timestamps. If the evidence is not in the supplied frames, answer NO.\n\nReturn exactly:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / uncertain / none\nEVIDENCE_FRAME: frame number(s), or none\nTIME: timestamp copied from the map, or none\nEVIDENCE: one short description tied to those frames",
+      "answer": "CANDIDATE: NO\nTYPE: none\nEVIDENCE_FRAME: none\nTIME: none\nEVIDENCE: No frame shows a ball entering the goal, contacting the post/crossbar, or being saved/deflected. All frames show routine play without clear goal-scoring or save attempts."
+    },
+    {
+      "clip_id": "post_01_03m20s",
+      "label": "positive",
+      "event_type": "shot_hit_post",
+      "frame_times": [
+        0.0,
+        2.5358666666666667,
+        5.538866666666667,
+        8.008000000000001,
+        10.477133333333335,
+        13.480133333333335,
+        15.982633333333336,
+        19.019000000000002,
+        21.5215,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "question": "Inspect the 12 sampled frames as one chronological 30-second sequence.\nDoes any frame sequence show a plausible candidate for a goal, a shot hitting the\npost/crossbar, or a goalkeeper saving/deflecting a shot?\n\nCount a candidate only when the ball's visible path toward the goal is supported\nby a nearby frame showing it entering the goal, contacting the frame, or being\nsaved/deflected. An unclear outcome may still be a candidate if those frames show\nthe ball approaching the goal and the relevant contact/reaction. Do not infer an\nevent from a player pose, goalkeeper movement, or a ball merely disappearing.\nDo not count routine play or shots clearly wide.\n\nIf YES, give the exact numbered montage frame(s) that show the evidence and copy\nthe corresponding timestamp from the supplied map. Do not estimate frame numbers\nor timestamps. If the evidence is not in the supplied frames, answer NO.\n\nReturn exactly:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / uncertain / none\nEVIDENCE_FRAME: frame number(s), or none\nTIME: timestamp copied from the map, or none\nEVIDENCE: one short description tied to those frames",
+      "answer": "CANDIDATE: NO\nTYPE: none\nEVIDENCE_FRAME: none\nTIME: none\nEVIDENCE: No frame sequence shows a ball entering the goal, contacting the post/crossbar, or being saved/deflected with supporting evidence from a nearby frame. All shots appear to miss the goal or are too distant to confirm any of the specified events."
+    },
+    {
+      "clip_id": "goal_02_04m50s",
+      "label": "positive",
+      "event_type": "goal",
+      "frame_times": [
+        0.0,
+        2.5025,
+        5.5055000000000005,
+        8.008000000000001,
+        10.5105,
+        13.5135,
+        16.016000000000002,
+        18.985633333333332,
+        21.488133333333334,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "question": "Inspect the 12 sampled frames as one chronological 30-second sequence.\nDoes any frame sequence show a plausible candidate for a goal, a shot hitting the\npost/crossbar, or a goalkeeper saving/deflecting a shot?\n\nCount a candidate only when the ball's visible path toward the goal is supported\nby a nearby frame showing it entering the goal, contacting the frame, or being\nsaved/deflected. An unclear outcome may still be a candidate if those frames show\nthe ball approaching the goal and the relevant contact/reaction. Do not infer an\nevent from a player pose, goalkeeper movement, or a ball merely disappearing.\nDo not count routine play or shots clearly wide.\n\nIf YES, give the exact numbered montage frame(s) that show the evidence and copy\nthe corresponding timestamp from the supplied map. Do not estimate frame numbers\nor timestamps. If the evidence is not in the supplied frames, answer NO.\n\nReturn exactly:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / uncertain / none\nEVIDENCE_FRAME: frame number(s), or none\nTIME: timestamp copied from the map, or none\nEVIDENCE: one short description tied to those frames",
+      "answer": "CANDIDATE: NO\nTYPE: none\nEVIDENCE_FRAME: none\nTIME: none\nEVIDENCE: No frame shows the ball entering the goal, contacting the post or crossbar, or being saved/deflected by a goalkeeper. All frames show routine play without clear evidence of a goal-scoring event or its direct aftermath."
+    },
+    {
+      "clip_id": "negative_01_00m30s",
+      "label": "negative",
+      "event_type": "none",
+      "frame_times": [
+        0.0,
+        2.5025,
+        5.5055000000000005,
+        8.008000000000001,
+        10.5105,
+        13.5135,
+        16.016000000000002,
+        18.985633333333332,
+        21.488133333333334,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "question": "Inspect the 12 sampled frames as one chronological 30-second sequence.\nDoes any frame sequence show a plausible candidate for a goal, a shot hitting the\npost/crossbar, or a goalkeeper saving/deflecting a shot?\n\nCount a candidate only when the ball's visible path toward the goal is supported\nby a nearby frame showing it entering the goal, contacting the frame, or being\nsaved/deflected. An unclear outcome may still be a candidate if those frames show\nthe ball approaching the goal and the relevant contact/reaction. Do not infer an\nevent from a player pose, goalkeeper movement, or a ball merely disappearing.\nDo not count routine play or shots clearly wide.\n\nIf YES, give the exact numbered montage frame(s) that show the evidence and copy\nthe corresponding timestamp from the supplied map. Do not estimate frame numbers\nor timestamps. If the evidence is not in the supplied frames, answer NO.\n\nReturn exactly:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / uncertain / none\nEVIDENCE_FRAME: frame number(s), or none\nTIME: timestamp copied from the map, or none\nEVIDENCE: one short description tied to those frames",
+      "answer": "CANDIDATE: NO\nTYPE: none\nEVIDENCE_FRAME: none\nTIME: none\nEVIDENCE: No frame shows the ball entering the goal, contacting the post/crossbar, or being saved/deflected by a goalkeeper. All frames depict routine play without clear evidence of a goal-scoring event or its immediate aftermath."
+    },
+    {
+      "clip_id": "negative_02_02m00s",
+      "label": "negative",
+      "event_type": "none",
+      "frame_times": [
+        0.0,
+        2.5025,
+        5.5055000000000005,
+        8.008000000000001,
+        10.5105,
+        13.5135,
+        16.016000000000002,
+        18.985633333333332,
+        21.488133333333334,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "question": "Inspect the 12 sampled frames as one chronological 30-second sequence.\nDoes any frame sequence show a plausible candidate for a goal, a shot hitting the\npost/crossbar, or a goalkeeper saving/deflecting a shot?\n\nCount a candidate only when the ball's visible path toward the goal is supported\nby a nearby frame showing it entering the goal, contacting the frame, or being\nsaved/deflected. An unclear outcome may still be a candidate if those frames show\nthe ball approaching the goal and the relevant contact/reaction. Do not infer an\nevent from a player pose, goalkeeper movement, or a ball merely disappearing.\nDo not count routine play or shots clearly wide.\n\nIf YES, give the exact numbered montage frame(s) that show the evidence and copy\nthe corresponding timestamp from the supplied map. Do not estimate frame numbers\nor timestamps. If the evidence is not in the supplied frames, answer NO.\n\nReturn exactly:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / uncertain / none\nEVIDENCE_FRAME: frame number(s), or none\nTIME: timestamp copied from the map, or none\nEVIDENCE: one short description tied to those frames",
+      "answer": "CANDIDATE: NO\nTYPE: none\nEVIDENCE_FRAME: none\nTIME: none\nEVIDENCE: No frame shows the ball entering the goal, contacting the post/crossbar, or being saved/deflected by a goalkeeper. All frames show routine play without any clear goal-scoring or shot-deflecting event."
+    },
+    {
+      "clip_id": "negative_03_03m50s",
+      "label": "negative",
+      "event_type": "none",
+      "frame_times": [
+        0.0,
+        2.5025,
+        5.5055000000000005,
+        8.008000000000001,
+        10.5105,
+        13.5135,
+        16.016000000000002,
+        18.985633333333332,
+        21.488133333333334,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "question": "Inspect the 12 sampled frames as one chronological 30-second sequence.\nDoes any frame sequence show a plausible candidate for a goal, a shot hitting the\npost/crossbar, or a goalkeeper saving/deflecting a shot?\n\nCount a candidate only when the ball's visible path toward the goal is supported\nby a nearby frame showing it entering the goal, contacting the frame, or being\nsaved/deflected. An unclear outcome may still be a candidate if those frames show\nthe ball approaching the goal and the relevant contact/reaction. Do not infer an\nevent from a player pose, goalkeeper movement, or a ball merely disappearing.\nDo not count routine play or shots clearly wide.\n\nIf YES, give the exact numbered montage frame(s) that show the evidence and copy\nthe corresponding timestamp from the supplied map. Do not estimate frame numbers\nor timestamps. If the evidence is not in the supplied frames, answer NO.\n\nReturn exactly:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / uncertain / none\nEVIDENCE_FRAME: frame number(s), or none\nTIME: timestamp copied from the map, or none\nEVIDENCE: one short description tied to those frames",
+      "answer": "CANDIDATE: NO\nTYPE: none\nEVIDENCE_FRAME: none\nTIME: none\nEVIDENCE: No frame shows a ball entering the goal, contacting the post/crossbar, or being saved/deflected. All frames show routine play with no clear evidence of a goal-scoring event or its immediate aftermath."
+    }
+  ]
+}

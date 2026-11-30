@@ -1,0 +1,156 @@
+{
+  "model": "mlx-community/Qwen3-VL-8B-Instruct-bf16",
+  "question": "Strictly verify whether the requested event is visible in this focused\nsequence. Use the ball's visible position and movement relative to the actual goal\nmouth, posts, crossbar, and goalkeeper.\n\nCONFIRMED only if the frames show the ball entering the goal, contacting the post\nor crossbar, or being saved/deflected by the goalkeeper. A shot attempt, goalkeeper\nmovement, player reaction, or ball disappearing from view by itself is not proof.\nIf a clear shot is visible but its outcome/contact is hidden, answer UNCERTAIN.\nIf no event-specific evidence is visible, answer REJECT.\n\nReturn: VERDICT: CONFIRMED / UNCERTAIN / REJECT; TYPE; strongest visible evidence.",
+  "results": [
+    {
+      "clip_id": "goal_01_01m24s",
+      "label": "positive",
+      "candidate_time": 18.99,
+      "window_sec": [
+        16.99,
+        20.99
+      ],
+      "frame_times": [
+        16.99,
+        17.35066666666667,
+        17.751066666666667,
+        17.984633333333335,
+        18.351666666666667,
+        18.752066666666668,
+        19.1191,
+        19.486133333333335,
+        19.853166666666667,
+        20.1201,
+        20.487133333333336,
+        20.854166666666668
+      ],
+      "question": "Strictly verify whether the requested event is visible in this focused\nsequence. Use the ball's visible position and movement relative to the actual goal\nmouth, posts, crossbar, and goalkeeper.\n\nCONFIRMED only if the frames show the ball entering the goal, contacting the post\nor crossbar, or being saved/deflected by the goalkeeper. A shot attempt, goalkeeper\nmovement, player reaction, or ball disappearing from view by itself is not proof.\nIf a clear shot is visible but its outcome/contact is hidden, answer UNCERTAIN.\nIf no event-specific evidence is visible, answer REJECT.\n\nReturn: VERDICT: CONFIRMED / UNCERTAIN / REJECT; TYPE; strongest visible evidence.",
+      "answer": "VERDICT: REJECT\n\nTYPE: No event-specific evidence visible\n\nStrongest visible evidence: The ball is not visible in any of the 12 frames. There is no visual confirmation of the ball entering the goal, contacting the posts or crossbar, or being saved/deflected by the goalkeeper. The frames show players on the field under stadium lights, but the ball itself is absent from view throughout the sequence. Therefore, no event-specific evidence for a goal or save can be confirmed."
+    },
+    {
+      "clip_id": "post_01_03m20s",
+      "label": "positive",
+      "candidate_time": 21.52,
+      "window_sec": [
+        19.52,
+        23.52
+      ],
+      "frame_times": [
+        19.52,
+        19.919900000000002,
+        20.286933333333334,
+        20.520500000000002,
+        20.920899999999996,
+        21.287933333333335,
+        21.654966666666667,
+        22.022000000000002,
+        22.389033333333334,
+        22.655966666666668,
+        23.023,
+        23.390033333333335
+      ],
+      "question": "Strictly verify whether the requested event is visible in this focused\nsequence. Use the ball's visible position and movement relative to the actual goal\nmouth, posts, crossbar, and goalkeeper.\n\nCONFIRMED only if the frames show the ball entering the goal, contacting the post\nor crossbar, or being saved/deflected by the goalkeeper. A shot attempt, goalkeeper\nmovement, player reaction, or ball disappearing from view by itself is not proof.\nIf a clear shot is visible but its outcome/contact is hidden, answer UNCERTAIN.\nIf no event-specific evidence is visible, answer REJECT.\n\nReturn: VERDICT: CONFIRMED / UNCERTAIN / REJECT; TYPE; strongest visible evidence.",
+      "answer": "VERDICT: REJECT\n\nTYPE: No visible evidence of ball entering goal, contacting post/crossbar, or being saved/deflected by goalkeeper.\n\nSTRONGEST VISIBLE EVIDENCE: The ball is visible in frame 7 (21.65s) near the center of the field, approximately 30-40 meters from goal, and is in motion toward the goal area. However, no frame shows the ball entering the goal, contacting the goal frame (posts or crossbar), or being interacted with by the goalkeeper. The goalkeeper is not clearly visible in any frame, and the ball\u2019s trajectory and final outcome are not captured within the provided frames. Therefore, no event-specific evidence is visible."
+    },
+    {
+      "clip_id": "goal_02_04m50s",
+      "label": "positive",
+      "candidate_time": 26.99,
+      "window_sec": [
+        24.99,
+        28.99
+      ],
+      "frame_times": [
+        24.991633333333336,
+        25.358666666666668,
+        25.7257,
+        25.992633333333334,
+        26.35966666666667,
+        26.7267,
+        27.127100000000002,
+        27.494133333333334,
+        27.86116666666667,
+        28.1281,
+        28.495133333333335,
+        28.862166666666667
+      ],
+      "question": "Strictly verify whether the requested event is visible in this focused\nsequence. Use the ball's visible position and movement relative to the actual goal\nmouth, posts, crossbar, and goalkeeper.\n\nCONFIRMED only if the frames show the ball entering the goal, contacting the post\nor crossbar, or being saved/deflected by the goalkeeper. A shot attempt, goalkeeper\nmovement, player reaction, or ball disappearing from view by itself is not proof.\nIf a clear shot is visible but its outcome/contact is hidden, answer UNCERTAIN.\nIf no event-specific evidence is visible, answer REJECT.\n\nReturn: VERDICT: CONFIRMED / UNCERTAIN / REJECT; TYPE; strongest visible evidence.",
+      "answer": "VERDICT: REJECT\nTYPE: No event-specific evidence visible\nstrongest visible evidence: The ball is not visible in any of the frames. No goal, post, crossbar, or goalkeeper interaction with the ball can be observed. Players are visible, but there is no indication of a shot being taken or the ball\u2019s trajectory or outcome."
+    },
+    {
+      "clip_id": "negative_01_00m30s",
+      "label": "negative",
+      "candidate_time": 29.5,
+      "window_sec": [
+        27.5,
+        30.0
+      ],
+      "frame_times": [
+        27.5,
+        27.761066666666668,
+        27.86116666666667,
+        28.1281,
+        28.361666666666668,
+        28.628600000000002,
+        28.76206666666667,
+        28.995633333333334,
+        29.262566666666668,
+        29.496133333333336,
+        29.6296,
+        29.863166666666668
+      ],
+      "question": "Strictly verify whether the requested event is visible in this focused\nsequence. Use the ball's visible position and movement relative to the actual goal\nmouth, posts, crossbar, and goalkeeper.\n\nCONFIRMED only if the frames show the ball entering the goal, contacting the post\nor crossbar, or being saved/deflected by the goalkeeper. A shot attempt, goalkeeper\nmovement, player reaction, or ball disappearing from view by itself is not proof.\nIf a clear shot is visible but its outcome/contact is hidden, answer UNCERTAIN.\nIf no event-specific evidence is visible, answer REJECT.\n\nReturn: VERDICT: CONFIRMED / UNCERTAIN / REJECT; TYPE; strongest visible evidence.",
+      "answer": "VERDICT: REJECT\n\nTYPE: No evidence of ball entering goal, contacting post/crossbar, or goalkeeper interaction.\n\nSTRONGEST VISIBLE EVIDENCE: The ball is not visible in any of the 12 frames. The frames show players moving on the field under floodlights, but the ball is absent from all views. Without visual confirmation of the ball\u2019s trajectory, contact, or outcome relative to the goal, the event cannot be confirmed."
+    },
+    {
+      "clip_id": "negative_02_02m00s",
+      "label": "negative",
+      "candidate_time": 8.01,
+      "window_sec": [
+        6.01,
+        10.01
+      ],
+      "frame_times": [
+        6.01,
+        6.373033333333334,
+        6.773433333333334,
+        7.007000000000001,
+        7.374033333333334,
+        7.7744333333333335,
+        8.141466666666666,
+        8.5085,
+        8.875533333333333,
+        9.142466666666667,
+        9.509500000000001,
+        9.876533333333334
+      ],
+      "question": "Strictly verify whether the requested event is visible in this focused\nsequence. Use the ball's visible position and movement relative to the actual goal\nmouth, posts, crossbar, and goalkeeper.\n\nCONFIRMED only if the frames show the ball entering the goal, contacting the post\nor crossbar, or being saved/deflected by the goalkeeper. A shot attempt, goalkeeper\nmovement, player reaction, or ball disappearing from view by itself is not proof.\nIf a clear shot is visible but its outcome/contact is hidden, answer UNCERTAIN.\nIf no event-specific evidence is visible, answer REJECT.\n\nReturn: VERDICT: CONFIRMED / UNCERTAIN / REJECT; TYPE; strongest visible evidence.",
+      "answer": "VERDICT: UNCERTAIN\nTYPE: Shot attempt with unclear outcome\nstrongest visible evidence: In frame 8 (8.51s), the ball is visible near the goal area, but the exact point of contact with the goal or goalkeeper is not clearly visible. The ball appears to be in motion toward the goal, but it is not definitively shown entering the goal, hitting the post or crossbar, or being saved by the goalkeeper. The goalkeeper is visible but the interaction is not clearly resolved in this frame or the surrounding frames."
+    },
+    {
+      "clip_id": "negative_03_03m50s",
+      "label": "negative",
+      "candidate_time": 29.5,
+      "window_sec": [
+        27.5,
+        30.0
+      ],
+      "frame_times": [
+        27.5,
+        27.761066666666668,
+        27.86116666666667,
+        28.1281,
+        28.361666666666668,
+        28.628600000000002,
+        28.76206666666667,
+        28.995633333333334,
+        29.262566666666668,
+        29.496133333333336,
+        29.6296,
+        29.863166666666668
+      ],
+      "question": "Strictly verify whether the requested event is visible in this focused\nsequence. Use the ball's visible position and movement relative to the actual goal\nmouth, posts, crossbar, and goalkeeper.\n\nCONFIRMED only if the frames show the ball entering the goal, contacting the post\nor crossbar, or being saved/deflected by the goalkeeper. A shot attempt, goalkeeper\nmovement, player reaction, or ball disappearing from view by itself is not proof.\nIf a clear shot is visible but its outcome/contact is hidden, answer UNCERTAIN.\nIf no event-specific evidence is visible, answer REJECT.\n\nReturn: VERDICT: CONFIRMED / UNCERTAIN / REJECT; TYPE; strongest visible evidence.",
+      "answer": "VERDICT: REJECT\n\nTYPE: No visible evidence of ball entering goal, contacting post/crossbar, or goalkeeper saving/deflecting.\n\nSTRONGEST VISIBLE EVIDENCE: The ball is visible in frames 10\u201312 (29.50s\u201329.86s) as it travels toward the goal area, but it is not in contact with any goal structure (posts, crossbar) nor is it clearly entering the goal. The goalkeeper is not visible in any frame, and the ball\u2019s trajectory and final destination are not resolved \u2014 it appears to be moving toward the goal but the outcome is not confirmed. Without clear visual confirmation of contact or entry, the event cannot be verified."
+    }
+  ]
+}

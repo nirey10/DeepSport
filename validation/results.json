@@ -1,0 +1,73 @@
+{
+  "model": "mlx-community/Qwen3-VL-32B-Instruct-4bit",
+  "overview_fps": 1.0,
+  "quality": "medium",
+  "prompt": "Detect a visually supported goal or likely goal, a shot that hits the post or crossbar, or a goalkeeper save/deflection. Briefly identify which event happened. Do not count ordinary passes, crosses, shots that miss the goal, or routine play. A likely goal is allowed when the exact crossing is unclear but nearby frames support that the ball went in.",
+  "metrics": {
+    "clips": 6,
+    "tp": 0,
+    "fp": 0,
+    "tn": 3,
+    "fn": 3,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0,
+    "accuracy": 0.5
+  },
+  "clips": [
+    {
+      "clip_id": "goal_01_01m24s",
+      "file": "clips/goal_01_01m24s.mp4",
+      "label": "positive",
+      "event_type": "goal",
+      "detected": false,
+      "detections": []
+    },
+    {
+      "clip_id": "post_01_03m20s",
+      "file": "clips/post_01_03m20s.mp4",
+      "label": "positive",
+      "event_type": "shot_hit_post",
+      "detected": false,
+      "detections": []
+    },
+    {
+      "clip_id": "goal_02_04m50s",
+      "file": "clips/goal_02_04m50s.mp4",
+      "label": "positive",
+      "event_type": "goal",
+      "detected": false,
+      "detections": []
+    },
+    {
+      "clip_id": "negative_01_00m30s",
+      "file": "clips/negative_01_00m30s.mp4",
+      "label": "negative",
+      "event_type": "none",
+      "detected": false,
+      "detections": []
+    },
+    {
+      "clip_id": "negative_02_02m00s",
+      "file": "clips/negative_02_02m00s.mp4",
+      "label": "negative",
+      "event_type": "none",
+      "detected": false,
+      "detections": []
+    },
+    {
+      "clip_id": "negative_03_03m50s",
+      "file": "clips/negative_03_03m50s.mp4",
+      "label": "negative",
+      "event_type": "none",
+      "detected": false,
+      "detections": []
+    }
+  ],
+  "false_positives": [],
+  "false_negatives": [
+    "goal_01_01m24s",
+    "post_01_03m20s",
+    "goal_02_04m50s"
+  ]
+}

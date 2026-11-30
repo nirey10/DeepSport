@@ -1,0 +1,174 @@
+{
+  "model": "mlx-community/Qwen3-VL-8B-Instruct-bf16",
+  "question": "Search these enlarged goal-area frames across the whole chunk for a\ngoal, a shot hitting the post/crossbar, or a goalkeeper save/deflection. Treat\nthis as candidate screening: allow an unclear outcome when the ball's path and\nnearby frames suggest a shot at the goal. Do not count a player near the goal or\ngoalkeeper movement without related ball action. Use the exact frame-time map.\n\nReturn:\nCANDIDATE: YES or NO\nFRAME: frame number, or NONE\nEVIDENCE: brief visual cue, or NONE",
+  "roi": [
+    0.55,
+    0.2,
+    1.0,
+    0.85
+  ],
+  "results": [
+    {
+      "clip_id": "goal_01_01m24s",
+      "label": "positive",
+      "event_type": "goal",
+      "frame_times": [
+        0.0,
+        2.5025,
+        5.5055000000000005,
+        8.008000000000001,
+        10.5105,
+        13.5135,
+        16.016000000000002,
+        18.985633333333332,
+        21.488133333333334,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "roi": [
+        0.55,
+        0.2,
+        1.0,
+        0.85
+      ],
+      "question": "Search these enlarged goal-area frames across the whole chunk for a\ngoal, a shot hitting the post/crossbar, or a goalkeeper save/deflection. Treat\nthis as candidate screening: allow an unclear outcome when the ball's path and\nnearby frames suggest a shot at the goal. Do not count a player near the goal or\ngoalkeeper movement without related ball action. Use the exact frame-time map.\n\nReturn:\nCANDIDATE: YES or NO\nFRAME: frame number, or NONE\nEVIDENCE: brief visual cue, or NONE",
+      "answer": "CANDIDATE: NO\nFRAME: NONE\nEVIDENCE: NONE"
+    },
+    {
+      "clip_id": "post_01_03m20s",
+      "label": "positive",
+      "event_type": "shot_hit_post",
+      "frame_times": [
+        0.0,
+        2.5358666666666667,
+        5.538866666666667,
+        8.008000000000001,
+        10.477133333333335,
+        13.480133333333335,
+        15.982633333333336,
+        19.019000000000002,
+        21.5215,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "roi": [
+        0.55,
+        0.2,
+        1.0,
+        0.85
+      ],
+      "question": "Search these enlarged goal-area frames across the whole chunk for a\ngoal, a shot hitting the post/crossbar, or a goalkeeper save/deflection. Treat\nthis as candidate screening: allow an unclear outcome when the ball's path and\nnearby frames suggest a shot at the goal. Do not count a player near the goal or\ngoalkeeper movement without related ball action. Use the exact frame-time map.\n\nReturn:\nCANDIDATE: YES or NO\nFRAME: frame number, or NONE\nEVIDENCE: brief visual cue, or NONE",
+      "answer": "CANDIDATE: NO\nFRAME: NONE\nEVIDENCE: NONE"
+    },
+    {
+      "clip_id": "goal_02_04m50s",
+      "label": "positive",
+      "event_type": "goal",
+      "frame_times": [
+        0.0,
+        2.5025,
+        5.5055000000000005,
+        8.008000000000001,
+        10.5105,
+        13.5135,
+        16.016000000000002,
+        18.985633333333332,
+        21.488133333333334,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "roi": [
+        0.55,
+        0.2,
+        1.0,
+        0.85
+      ],
+      "question": "Search these enlarged goal-area frames across the whole chunk for a\ngoal, a shot hitting the post/crossbar, or a goalkeeper save/deflection. Treat\nthis as candidate screening: allow an unclear outcome when the ball's path and\nnearby frames suggest a shot at the goal. Do not count a player near the goal or\ngoalkeeper movement without related ball action. Use the exact frame-time map.\n\nReturn:\nCANDIDATE: YES or NO\nFRAME: frame number, or NONE\nEVIDENCE: brief visual cue, or NONE",
+      "answer": "CANDIDATE: NO\nFRAME: NONE\nEVIDENCE: NONE"
+    },
+    {
+      "clip_id": "negative_01_00m30s",
+      "label": "negative",
+      "event_type": "none",
+      "frame_times": [
+        0.0,
+        2.5025,
+        5.5055000000000005,
+        8.008000000000001,
+        10.5105,
+        13.5135,
+        16.016000000000002,
+        18.985633333333332,
+        21.488133333333334,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "roi": [
+        0.55,
+        0.2,
+        1.0,
+        0.85
+      ],
+      "question": "Search these enlarged goal-area frames across the whole chunk for a\ngoal, a shot hitting the post/crossbar, or a goalkeeper save/deflection. Treat\nthis as candidate screening: allow an unclear outcome when the ball's path and\nnearby frames suggest a shot at the goal. Do not count a player near the goal or\ngoalkeeper movement without related ball action. Use the exact frame-time map.\n\nReturn:\nCANDIDATE: YES or NO\nFRAME: frame number, or NONE\nEVIDENCE: brief visual cue, or NONE",
+      "answer": "CANDIDATE: NO\nFRAME: NONE\nEVIDENCE: NONE"
+    },
+    {
+      "clip_id": "negative_02_02m00s",
+      "label": "negative",
+      "event_type": "none",
+      "frame_times": [
+        0.0,
+        2.5025,
+        5.5055000000000005,
+        8.008000000000001,
+        10.5105,
+        13.5135,
+        16.016000000000002,
+        18.985633333333332,
+        21.488133333333334,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "roi": [
+        0.55,
+        0.2,
+        1.0,
+        0.85
+      ],
+      "question": "Search these enlarged goal-area frames across the whole chunk for a\ngoal, a shot hitting the post/crossbar, or a goalkeeper save/deflection. Treat\nthis as candidate screening: allow an unclear outcome when the ball's path and\nnearby frames suggest a shot at the goal. Do not count a player near the goal or\ngoalkeeper movement without related ball action. Use the exact frame-time map.\n\nReturn:\nCANDIDATE: YES or NO\nFRAME: frame number, or NONE\nEVIDENCE: brief visual cue, or NONE",
+      "answer": "CANDIDATE: NO\nFRAME: NONE\nEVIDENCE: NONE"
+    },
+    {
+      "clip_id": "negative_03_03m50s",
+      "label": "negative",
+      "event_type": "none",
+      "frame_times": [
+        0.0,
+        2.5025,
+        5.5055000000000005,
+        8.008000000000001,
+        10.5105,
+        13.5135,
+        16.016000000000002,
+        18.985633333333332,
+        21.488133333333334,
+        23.990633333333335,
+        26.993633333333335,
+        29.496133333333336
+      ],
+      "roi": [
+        0.55,
+        0.2,
+        1.0,
+        0.85
+      ],
+      "question": "Search these enlarged goal-area frames across the whole chunk for a\ngoal, a shot hitting the post/crossbar, or a goalkeeper save/deflection. Treat\nthis as candidate screening: allow an unclear outcome when the ball's path and\nnearby frames suggest a shot at the goal. Do not count a player near the goal or\ngoalkeeper movement without related ball action. Use the exact frame-time map.\n\nReturn:\nCANDIDATE: YES or NO\nFRAME: frame number, or NONE\nEVIDENCE: brief visual cue, or NONE",
+      "answer": "CANDIDATE: NO\nFRAME: NONE\nEVIDENCE: NONE"
+    }
+  ]
+}

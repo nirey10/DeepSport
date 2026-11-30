@@ -1,0 +1,14 @@
+{
+  "clip_id": "goal_01_01m24s",
+  "model": "mlx-community/Qwen3-VL-32B-Instruct-4bit",
+  "event_type": "goal",
+  "window_sec": [
+    13.5,
+    16.5
+  ],
+  "sample_fps": 8.0,
+  "model_frames": 12,
+  "crop": null,
+  "question": "Candidate discovery, not final event verification. In these frames, is there a plausible attacking shot toward the goal, a goalkeeper diving or reacting to a shot, an apparent goal, or a shot that may hit the post/crossbar? The ball may be tiny or briefly hidden. Mark YES if the sequence supports any such candidate, even when the exact outcome is unclear. Mark NO only for routine play with no plausible shot or goal attempt. Answer YES, NO, or UNCERTAIN, then name the visual cue.",
+  "answer": "**YES**\n\n**Visual cue**: In frames 7\u201310, a player in a yellow jersey near the center-right of the field appears to take a shot or make a forward pass toward the goal area. The ball is not clearly visible, but the player\u2019s posture and motion suggest a shooting action. Additionally, in frame 8, a player in a dark jersey (possibly the goalkeeper) near the goal line is seen moving laterally, which is consistent with a reaction to a shot. The positioning and movement of players near the goal in frames 8\u201310 suggest an attempted shot on goal, possibly resulting in a save or a close call. While the ball is not clearly visible, the players\u2019 reactions support a plausible attacking shot or goal attempt.\n\n**Note**: The exact outcome (goal, save, post/crossbar) is unclear, but the sequence contains enough visual cues to mark it as a candidate event."
+}

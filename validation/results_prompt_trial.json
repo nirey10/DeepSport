@@ -1,0 +1,229 @@
+{
+  "model": "mlx-community/Qwen3-VL-32B-Instruct-4bit",
+  "overview_fps": 2.0,
+  "quality": "high",
+  "prompts_by_event_type": {
+    "goal": "Detect a goal or visually supported likely goal. Track the ball relative to the actual goal mouth. Count a goal when the ball crosses the line between the posts and beneath the crossbar. If the exact crossing is hidden, count a likely goal only when the shot trajectory and immediate following frames strongly support that the ball went in. Do not count a goalkeeper save, a post/crossbar rebound, a shot that misses, or player reactions alone.",
+    "shot_hit_post": "Detect a shot that hits the goal post or crossbar. Require visual evidence that the ball reaches the frame and contacts it, such as a visible impact or an abrupt rebound at the frame. Do not count a shot toward goal that misses, a goal, or goalkeeper movement without ball contact evidence.",
+    "none": "Detect a visually supported goal or likely goal, a shot that hits the post or crossbar, or a goalkeeper save/deflection. Briefly identify which event happened. Do not count ordinary passes, crosses, shots that miss the goal, or routine play. A likely goal is allowed when the exact crossing is unclear but nearby frames support that the ball went in."
+  },
+  "metrics": {
+    "clips": 6,
+    "tp": 2,
+    "fp": 2,
+    "tn": 1,
+    "fn": 1,
+    "precision": 0.5,
+    "recall": 0.6666666666666666,
+    "f1": 0.5714285714285714,
+    "accuracy": 0.5
+  },
+  "clips": [
+    {
+      "clip_id": "goal_01_01m24s",
+      "file": "clips/goal_01_01m24s.mp4",
+      "label": "positive",
+      "event_type": "goal",
+      "event_prompt": "Detect a goal or visually supported likely goal. Track the ball relative to the actual goal mouth. Count a goal when the ball crosses the line between the posts and beneath the crossbar. If the exact crossing is hidden, count a likely goal only when the shot trajectory and immediate following frames strongly support that the ball went in. Do not count a goalkeeper save, a post/crossbar rebound, a shot that misses, or player reactions alone.",
+      "detected": false,
+      "confirmed": false,
+      "detections": [],
+      "analysis_trace": [
+        {
+          "stage": "candidate_screen",
+          "frame_count": 12,
+          "question": "This is football match footage from source video time 0.0 to 30.0 seconds. Frames are chronological. For a matching event, this is a HIGH-RECALL CANDIDATE SCREENING pass, not final verification. Flag a plausible candidate when the sequence shows an attacking shot toward goal, a shot near the goal mouth, a goalkeeper diving or reacting to a shot, an apparent score, or a possible post/crossbar impact. The ball may be tiny or briefly hidden. Do not require the exact crossing or impact in this overview. Use NONE only when there is no plausible event-related action. A later pass will verify the original event description. Select the frame with the clearest cue.\n\nReview these chronological frames from the full 30.0-second chunk for a candidate matching this event: Match highlight: possible match highlight candidate, including a plausible shot toward goal, ball near the goal mouth, goalkeeper save reaction, likely goal, or possible post/crossbar contact. Include an unclear outcome; exact confirmation is not required..\nThis is a high-recall candidate screen. Answer YES when the sequence shows the event, a plausible shot toward the goal with related ball movement, a goalkeeper save/deflection, or an ambiguous likely outcome. The exact crossing or contact does not need to be visible. Do not count routine play, an ordinary pass, a clearly wide shot, or player/goalkeeper movement without related ball action. If YES, select the earliest frame that supports the candidate. Use the frame-time map and copy its frame number exactly.\nFrame-time map: 1=0.000s, 2=2.502s, 3=5.506s, 4=8.008s, 5=10.511s, 6=13.514s, 7=16.016s, 8=18.986s, 9=21.488s, 10=23.991s, 11=26.994s, 12=29.496s\n\nReturn exactly:\nCANDIDATE: YES or NO\nFRAME: frame number, or NONE\nEVIDENCE: one short visual reason, or NONE",
+          "response": "CANDIDATE: NO  \nFRAME: NONE  \nEVIDENCE: NONE"
+        }
+      ]
+    },
+    {
+      "clip_id": "post_01_03m20s",
+      "file": "clips/post_01_03m20s.mp4",
+      "label": "positive",
+      "event_type": "shot_hit_post",
+      "event_prompt": "Detect a shot that hits the goal post or crossbar. Require visual evidence that the ball reaches the frame and contacts it, such as a visible impact or an abrupt rebound at the frame. Do not count a shot toward goal that misses, a goal, or goalkeeper movement without ball contact evidence.",
+      "detected": true,
+      "confirmed": false,
+      "detections": [
+        {
+          "title": "Match highlight",
+          "time_sec": 26.993633333333335,
+          "reason": "A player in yellow is seen near the goal area with the ball, and a goalkeeper in blue is actively moving toward the ball, suggesting a shot or attempt on goal with a possible save or goal reaction. The ball is near the goal mouth, and the goalkeeper\u2019s posture indicates a reactive movement, making th Detailed verification was inconclusive; review this overview candidate.",
+          "verification_passed": false
+        }
+      ],
+      "analysis_trace": [
+        {
+          "stage": "candidate_screen",
+          "frame_count": 12,
+          "question": "This is football match footage from source video time 0.0 to 30.0 seconds. Frames are chronological. For a matching event, this is a HIGH-RECALL CANDIDATE SCREENING pass, not final verification. Flag a plausible candidate when the sequence shows an attacking shot toward goal, a shot near the goal mouth, a goalkeeper diving or reacting to a shot, an apparent score, or a possible post/crossbar impact. The ball may be tiny or briefly hidden. Do not require the exact crossing or impact in this overview. Use NONE only when there is no plausible event-related action. A later pass will verify the original event description. Select the frame with the clearest cue.\n\nReview these chronological frames from the full 30.0-second chunk for a candidate matching this event: Match highlight: possible match highlight candidate, including a plausible shot toward goal, ball near the goal mouth, goalkeeper save reaction, likely goal, or possible post/crossbar contact. Include an unclear outcome; exact confirmation is not required..\nThis is a high-recall candidate screen. Answer YES when the sequence shows the event, a plausible shot toward the goal with related ball movement, a goalkeeper save/deflection, or an ambiguous likely outcome. The exact crossing or contact does not need to be visible. Do not count routine play, an ordinary pass, a clearly wide shot, or player/goalkeeper movement without related ball action. If YES, select the earliest frame that supports the candidate. Use the frame-time map and copy its frame number exactly.\nFrame-time map: 1=0.000s, 2=2.536s, 3=5.539s, 4=8.008s, 5=10.477s, 6=13.480s, 7=15.983s, 8=19.019s, 9=21.521s, 10=23.991s, 11=26.994s, 12=29.496s\n\nReturn exactly:\nCANDIDATE: YES or NO\nFRAME: frame number, or NONE\nEVIDENCE: one short visual reason, or NONE",
+          "response": "CANDIDATE: YES  \nFRAME: 11  \nEVIDENCE: A player in yellow is seen near the goal area with the ball, and a goalkeeper in blue is actively moving toward the ball, suggesting a shot or attempt on goal with a possible save or goal reaction. The ball is near the goal mouth, and the goalkeeper\u2019s posture indicates a reactive movement, making this a plausible candidate for a shot or scoring attempt."
+        },
+        {
+          "stage": "verification",
+          "window_seconds": 4.0,
+          "frame_count": 32,
+          "prompts": [
+            "Match highlight: Detect a shot that hits the goal post or crossbar. Require visual evidence that the ball reaches the frame and contacts it, such as a visible impact or an abrupt rebound at the frame. Do not count a shot toward goal that misses, a goal, or goalkeeper movement without ball contact evidence."
+          ],
+          "response": "MATCHED: NONE  \nFRAME: NONE  \nREASON: NONE",
+          "matched": [],
+          "reasons": {},
+          "timestamps": {},
+          "degenerate": false
+        }
+      ]
+    },
+    {
+      "clip_id": "goal_02_04m50s",
+      "file": "clips/goal_02_04m50s.mp4",
+      "label": "positive",
+      "event_type": "goal",
+      "event_prompt": "Detect a goal or visually supported likely goal. Track the ball relative to the actual goal mouth. Count a goal when the ball crosses the line between the posts and beneath the crossbar. If the exact crossing is hidden, count a likely goal only when the shot trajectory and immediate following frames strongly support that the ball went in. Do not count a goalkeeper save, a post/crossbar rebound, a shot that misses, or player reactions alone.",
+      "detected": true,
+      "confirmed": false,
+      "detections": [
+        {
+          "title": "Match highlight",
+          "time_sec": 26.993633333333335,
+          "reason": "Player in yellow jersey appears to take a shot toward the goal, with ball moving toward the goal area and goalkeeper reacting, indicating a plausible attacking shot near the goal mouth. Detailed verification was inconclusive; review this overview candidate.",
+          "verification_passed": false
+        }
+      ],
+      "analysis_trace": [
+        {
+          "stage": "candidate_screen",
+          "frame_count": 12,
+          "question": "This is football match footage from source video time 0.0 to 30.0 seconds. Frames are chronological. For a matching event, this is a HIGH-RECALL CANDIDATE SCREENING pass, not final verification. Flag a plausible candidate when the sequence shows an attacking shot toward goal, a shot near the goal mouth, a goalkeeper diving or reacting to a shot, an apparent score, or a possible post/crossbar impact. The ball may be tiny or briefly hidden. Do not require the exact crossing or impact in this overview. Use NONE only when there is no plausible event-related action. A later pass will verify the original event description. Select the frame with the clearest cue.\n\nReview these chronological frames from the full 30.0-second chunk for a candidate matching this event: Match highlight: possible match highlight candidate, including a plausible shot toward goal, ball near the goal mouth, goalkeeper save reaction, likely goal, or possible post/crossbar contact. Include an unclear outcome; exact confirmation is not required..\nThis is a high-recall candidate screen. Answer YES when the sequence shows the event, a plausible shot toward the goal with related ball movement, a goalkeeper save/deflection, or an ambiguous likely outcome. The exact crossing or contact does not need to be visible. Do not count routine play, an ordinary pass, a clearly wide shot, or player/goalkeeper movement without related ball action. If YES, select the earliest frame that supports the candidate. Use the frame-time map and copy its frame number exactly.\nFrame-time map: 1=0.000s, 2=2.502s, 3=5.506s, 4=8.008s, 5=10.511s, 6=13.514s, 7=16.016s, 8=18.986s, 9=21.488s, 10=23.991s, 11=26.994s, 12=29.496s\n\nReturn exactly:\nCANDIDATE: YES or NO\nFRAME: frame number, or NONE\nEVIDENCE: one short visual reason, or NONE",
+          "response": "CANDIDATE: YES  \nFRAME: 11  \nEVIDENCE: Player in yellow jersey appears to take a shot toward the goal, with ball moving toward the goal area and goalkeeper reacting, indicating a plausible attacking shot near the goal mouth."
+        },
+        {
+          "stage": "verification",
+          "window_seconds": 4.0,
+          "frame_count": 32,
+          "prompts": [
+            "Match highlight: Detect a goal or visually supported likely goal. Track the ball relative to the actual goal mouth. Count a goal when the ball crosses the line between the posts and beneath the crossbar. If the exact crossing is hidden, count a likely goal only when the shot trajectory and immediate following frames strongly support that the ball went in. Do not count a goalkeeper save, a post/crossbar rebound, a shot that misses, or player reactions alone."
+          ],
+          "response": "MATCHED: NONE  \nFRAME: NONE  \nREASON: NONE",
+          "matched": [],
+          "reasons": {},
+          "timestamps": {},
+          "degenerate": false
+        }
+      ]
+    },
+    {
+      "clip_id": "negative_01_00m30s",
+      "file": "clips/negative_01_00m30s.mp4",
+      "label": "negative",
+      "event_type": "none",
+      "event_prompt": "Detect a visually supported goal or likely goal, a shot that hits the post or crossbar, or a goalkeeper save/deflection. Briefly identify which event happened. Do not count ordinary passes, crosses, shots that miss the goal, or routine play. A likely goal is allowed when the exact crossing is unclear but nearby frames support that the ball went in.",
+      "detected": true,
+      "confirmed": false,
+      "detections": [
+        {
+          "title": "Match highlight",
+          "time_sec": 26.993633333333335,
+          "reason": "A player in blue is seen making a forward motion toward the goal area with the ball, suggesting an attacking shot or attempt near the goal mouth; goalkeeper is not clearly visible, but the context implies a goal attempt. Detailed verification was inconclusive; review this overview candidate.",
+          "verification_passed": false
+        }
+      ],
+      "analysis_trace": [
+        {
+          "stage": "candidate_screen",
+          "frame_count": 12,
+          "question": "This is football match footage from source video time 0.0 to 30.0 seconds. Frames are chronological. For a matching event, this is a HIGH-RECALL CANDIDATE SCREENING pass, not final verification. Flag a plausible candidate when the sequence shows an attacking shot toward goal, a shot near the goal mouth, a goalkeeper diving or reacting to a shot, an apparent score, or a possible post/crossbar impact. The ball may be tiny or briefly hidden. Do not require the exact crossing or impact in this overview. Use NONE only when there is no plausible event-related action. A later pass will verify the original event description. Select the frame with the clearest cue.\n\nReview these chronological frames from the full 30.0-second chunk for a candidate matching this event: Match highlight: possible match highlight candidate, including a plausible shot toward goal, ball near the goal mouth, goalkeeper save reaction, likely goal, or possible post/crossbar contact. Include an unclear outcome; exact confirmation is not required..\nThis is a high-recall candidate screen. Answer YES when the sequence shows the event, a plausible shot toward the goal with related ball movement, a goalkeeper save/deflection, or an ambiguous likely outcome. The exact crossing or contact does not need to be visible. Do not count routine play, an ordinary pass, a clearly wide shot, or player/goalkeeper movement without related ball action. If YES, select the earliest frame that supports the candidate. Use the frame-time map and copy its frame number exactly.\nFrame-time map: 1=0.000s, 2=2.502s, 3=5.506s, 4=8.008s, 5=10.511s, 6=13.514s, 7=16.016s, 8=18.986s, 9=21.488s, 10=23.991s, 11=26.994s, 12=29.496s\n\nReturn exactly:\nCANDIDATE: YES or NO\nFRAME: frame number, or NONE\nEVIDENCE: one short visual reason, or NONE",
+          "response": "CANDIDATE: YES  \nFRAME: 11  \nEVIDENCE: A player in blue is seen making a forward motion toward the goal area with the ball, suggesting an attacking shot or attempt near the goal mouth; goalkeeper is not clearly visible, but the context implies a goal attempt."
+        },
+        {
+          "stage": "verification",
+          "window_seconds": 4.0,
+          "frame_count": 32,
+          "prompts": [
+            "Match highlight: Detect a visually supported goal or likely goal, a shot that hits the post or crossbar, or a goalkeeper save/deflection. Briefly identify which event happened. Do not count ordinary passes, crosses, shots that miss the goal, or routine play. A likely goal is allowed when the exact crossing is unclear but nearby frames support that the ball went in."
+          ],
+          "response": "MATCHED: NONE  \nFRAME: NONE  \nREASON: NONE",
+          "matched": [],
+          "reasons": {},
+          "timestamps": {},
+          "degenerate": false
+        }
+      ]
+    },
+    {
+      "clip_id": "negative_02_02m00s",
+      "file": "clips/negative_02_02m00s.mp4",
+      "label": "negative",
+      "event_type": "none",
+      "event_prompt": "Detect a visually supported goal or likely goal, a shot that hits the post or crossbar, or a goalkeeper save/deflection. Briefly identify which event happened. Do not count ordinary passes, crosses, shots that miss the goal, or routine play. A likely goal is allowed when the exact crossing is unclear but nearby frames support that the ball went in.",
+      "detected": true,
+      "confirmed": false,
+      "detections": [
+        {
+          "title": "Match highlight",
+          "time_sec": 26.993633333333335,
+          "reason": "A player in white is seen taking a shot toward the goal, with the ball moving forward near the goal mouth; the goalkeeper is in motion, suggesting a reactive save attempt, indicating a plausible shot on goal. Detailed verification was inconclusive; review this overview candidate.",
+          "verification_passed": false
+        }
+      ],
+      "analysis_trace": [
+        {
+          "stage": "candidate_screen",
+          "frame_count": 12,
+          "question": "This is football match footage from source video time 0.0 to 30.0 seconds. Frames are chronological. For a matching event, this is a HIGH-RECALL CANDIDATE SCREENING pass, not final verification. Flag a plausible candidate when the sequence shows an attacking shot toward goal, a shot near the goal mouth, a goalkeeper diving or reacting to a shot, an apparent score, or a possible post/crossbar impact. The ball may be tiny or briefly hidden. Do not require the exact crossing or impact in this overview. Use NONE only when there is no plausible event-related action. A later pass will verify the original event description. Select the frame with the clearest cue.\n\nReview these chronological frames from the full 30.0-second chunk for a candidate matching this event: Match highlight: possible match highlight candidate, including a plausible shot toward goal, ball near the goal mouth, goalkeeper save reaction, likely goal, or possible post/crossbar contact. Include an unclear outcome; exact confirmation is not required..\nThis is a high-recall candidate screen. Answer YES when the sequence shows the event, a plausible shot toward the goal with related ball movement, a goalkeeper save/deflection, or an ambiguous likely outcome. The exact crossing or contact does not need to be visible. Do not count routine play, an ordinary pass, a clearly wide shot, or player/goalkeeper movement without related ball action. If YES, select the earliest frame that supports the candidate. Use the frame-time map and copy its frame number exactly.\nFrame-time map: 1=0.000s, 2=2.502s, 3=5.506s, 4=8.008s, 5=10.511s, 6=13.514s, 7=16.016s, 8=18.986s, 9=21.488s, 10=23.991s, 11=26.994s, 12=29.496s\n\nReturn exactly:\nCANDIDATE: YES or NO\nFRAME: frame number, or NONE\nEVIDENCE: one short visual reason, or NONE",
+          "response": "CANDIDATE: YES  \nFRAME: 11  \nEVIDENCE: A player in white is seen taking a shot toward the goal, with the ball moving forward near the goal mouth; the goalkeeper is in motion, suggesting a reactive save attempt, indicating a plausible shot on goal."
+        },
+        {
+          "stage": "verification",
+          "window_seconds": 4.0,
+          "frame_count": 32,
+          "prompts": [
+            "Match highlight: Detect a visually supported goal or likely goal, a shot that hits the post or crossbar, or a goalkeeper save/deflection. Briefly identify which event happened. Do not count ordinary passes, crosses, shots that miss the goal, or routine play. A likely goal is allowed when the exact crossing is unclear but nearby frames support that the ball went in."
+          ],
+          "response": "MATCHED: NONE  \nFRAME: NONE  \nREASON: NONE",
+          "matched": [],
+          "reasons": {},
+          "timestamps": {},
+          "degenerate": false
+        }
+      ]
+    },
+    {
+      "clip_id": "negative_03_03m50s",
+      "file": "clips/negative_03_03m50s.mp4",
+      "label": "negative",
+      "event_type": "none",
+      "event_prompt": "Detect a visually supported goal or likely goal, a shot that hits the post or crossbar, or a goalkeeper save/deflection. Briefly identify which event happened. Do not count ordinary passes, crosses, shots that miss the goal, or routine play. A likely goal is allowed when the exact crossing is unclear but nearby frames support that the ball went in.",
+      "detected": false,
+      "confirmed": false,
+      "detections": [],
+      "analysis_trace": [
+        {
+          "stage": "candidate_screen",
+          "frame_count": 12,
+          "question": "This is football match footage from source video time 0.0 to 30.0 seconds. Frames are chronological. For a matching event, this is a HIGH-RECALL CANDIDATE SCREENING pass, not final verification. Flag a plausible candidate when the sequence shows an attacking shot toward goal, a shot near the goal mouth, a goalkeeper diving or reacting to a shot, an apparent score, or a possible post/crossbar impact. The ball may be tiny or briefly hidden. Do not require the exact crossing or impact in this overview. Use NONE only when there is no plausible event-related action. A later pass will verify the original event description. Select the frame with the clearest cue.\n\nReview these chronological frames from the full 30.0-second chunk for a candidate matching this event: Match highlight: possible match highlight candidate, including a plausible shot toward goal, ball near the goal mouth, goalkeeper save reaction, likely goal, or possible post/crossbar contact. Include an unclear outcome; exact confirmation is not required..\nThis is a high-recall candidate screen. Answer YES when the sequence shows the event, a plausible shot toward the goal with related ball movement, a goalkeeper save/deflection, or an ambiguous likely outcome. The exact crossing or contact does not need to be visible. Do not count routine play, an ordinary pass, a clearly wide shot, or player/goalkeeper movement without related ball action. If YES, select the earliest frame that supports the candidate. Use the frame-time map and copy its frame number exactly.\nFrame-time map: 1=0.000s, 2=2.502s, 3=5.506s, 4=8.008s, 5=10.511s, 6=13.514s, 7=16.016s, 8=18.986s, 9=21.488s, 10=23.991s, 11=26.994s, 12=29.496s\n\nReturn exactly:\nCANDIDATE: YES or NO\nFRAME: frame number, or NONE\nEVIDENCE: one short visual reason, or NONE",
+          "response": "CANDIDATE: NO  \nFRAME: NONE  \nEVIDENCE: NONE"
+        }
+      ]
+    }
+  ],
+  "confirmed_metrics": {
+    "clips": 6,
+    "tp": 0,
+    "fp": 0,
+    "tn": 3,
+    "fn": 3,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0,
+    "accuracy": 0.5
+  },
+  "false_positives": [
+    "negative_01_00m30s",
+    "negative_02_02m00s"
+  ],
+  "false_negatives": [
+    "goal_01_01m24s"
+  ]
+}

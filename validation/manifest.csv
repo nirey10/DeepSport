@@ -1,0 +1,7 @@
+clip_id,file,label,event_type,source_start_sec,source_end_sec,event_time_sec,event_time,notes
+goal_01_01m24s,clips/goal_01_01m24s.mp4,positive,goal,69,99,84,00:01:24,User-marked goal
+post_01_03m20s,clips/post_01_03m20s.mp4,positive,shot_hit_post,185,215,200,00:03:20,User-marked shot hitting the post
+goal_02_04m50s,clips/goal_02_04m50s.mp4,positive,goal,275,305,290,00:04:50,User-marked goal
+negative_01_00m30s,clips/negative_01_00m30s.mp4,negative,none,30,60,,,Outside the three user-marked event windows
+negative_02_02m00s,clips/negative_02_02m00s.mp4,negative,none,120,150,,,Outside the three user-marked event windows
+negative_03_03m50s,clips/negative_03_03m50s.mp4,negative,none,230,260,,,Outside the three user-marked event windows

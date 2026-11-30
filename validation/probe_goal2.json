@@ -1,0 +1,14 @@
+{
+  "clip_id": "goal_02_04m50s",
+  "model": "mlx-community/Qwen3-VL-32B-Instruct-4bit",
+  "event_type": "goal",
+  "window_sec": [
+    13.5,
+    16.5
+  ],
+  "sample_fps": 8.0,
+  "model_frames": 12,
+  "crop": null,
+  "question": "You are reviewing a short amateur soccer sequence. Does the ball enter the goal in this sequence, or is a likely goal strongly supported? Do not infer a goal from the presence of netting or player reactions alone. Answer YES, NO, or UNCERTAIN first, then describe the visual evidence briefly.",
+  "answer": "NO\n\nThe sequence shows a nighttime soccer match under bright floodlights. Throughout the 12 frames (13.51s to 16.38s), the ball is visible in play on the field, moving generally toward the goal area on the right side of the frame. However, at no point does the ball cross the goal line or enter the net. There is no visual evidence of the ball passing between the goalposts and under the crossbar. While players are seen near the goal area, especially in frames 10\u201312, their movements do not clearly indicate a goal being scored. The ball remains in play on the field, and no netting disturbance or definitive goal-line crossing is observed. Therefore, a goal is not confirmed."
+}

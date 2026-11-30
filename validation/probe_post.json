@@ -1,0 +1,14 @@
+{
+  "clip_id": "post_01_03m20s",
+  "model": "mlx-community/Qwen3-VL-32B-Instruct-4bit",
+  "event_type": "shot_hit_post",
+  "window_sec": [
+    13.5,
+    16.5
+  ],
+  "sample_fps": 8.0,
+  "model_frames": 12,
+  "crop": null,
+  "question": "You are reviewing a short amateur soccer sequence. Does a shot hit the goal post or crossbar in this sequence? Do not infer a goal from the presence of netting or player reactions alone. Answer YES, NO, or UNCERTAIN first, then describe the visual evidence briefly.",
+  "answer": "NO\n\nThere is no visual evidence in any of the frames that a shot has hit the goal post or crossbar. The sequence shows players moving across the field, with some near the goal area, but no ball is clearly visible approaching or making contact with the goal frame. The lighting creates glare, but no ball trajectory or impact is discernible. Player reactions or positioning do not indicate a shot hitting the frame. Therefore, based solely on visual evidence, it is not possible to confirm such an event occurred."
+}

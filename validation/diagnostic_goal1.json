@@ -1,0 +1,85 @@
+{
+  "model": "mlx-community/Qwen3-VL-32B-Instruct-4bit",
+  "overview_fps": 1.0,
+  "quality": "medium",
+  "prompt": "Detect a visually supported goal or likely goal, a shot that hits the post or crossbar, or a goalkeeper save/deflection. Briefly identify which event happened. Do not count ordinary passes, crosses, shots that miss the goal, or routine play. A likely goal is allowed when the exact crossing is unclear but nearby frames support that the ball went in.",
+  "metrics": {
+    "clips": 1,
+    "tp": 0,
+    "fp": 0,
+    "tn": 0,
+    "fn": 1,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0,
+    "accuracy": 0.0
+  },
+  "clips": [
+    {
+      "clip_id": "goal_01_01m24s",
+      "file": "clips/goal_01_01m24s.mp4",
+      "label": "positive",
+      "event_type": "goal",
+      "detected": false,
+      "detections": [],
+      "analysis_trace": [
+        {
+          "stage": "overview",
+          "window_seconds": 10.0,
+          "frame_count": 10,
+          "prompts": [
+            "Match highlight: Detect a visually supported goal or likely goal, a shot that hits the post or crossbar, or a goalkeeper save/deflection. Briefly identify which event happened. Do not count ordinary passes, crosses, shots that miss the goal, or routine play. A likely goal is allowed when the exact crossing is unclear but nearby frames support that the ball went in."
+          ],
+          "response": "MATCHED: NONE  \nFRAME: NONE  \nREASON: NONE",
+          "matched": [],
+          "reasons": {},
+          "timestamps": {},
+          "degenerate": false
+        },
+        {
+          "stage": "overview",
+          "window_seconds": 10.0,
+          "frame_count": 10,
+          "prompts": [
+            "Match highlight: Detect a visually supported goal or likely goal, a shot that hits the post or crossbar, or a goalkeeper save/deflection. Briefly identify which event happened. Do not count ordinary passes, crosses, shots that miss the goal, or routine play. A likely goal is allowed when the exact crossing is unclear but nearby frames support that the ball went in."
+          ],
+          "response": "MATCHED: NONE  \nFRAME: NONE  \nREASON: NONE",
+          "matched": [],
+          "reasons": {},
+          "timestamps": {},
+          "degenerate": false
+        },
+        {
+          "stage": "overview",
+          "window_seconds": 10.0,
+          "frame_count": 10,
+          "prompts": [
+            "Match highlight: Detect a visually supported goal or likely goal, a shot that hits the post or crossbar, or a goalkeeper save/deflection. Briefly identify which event happened. Do not count ordinary passes, crosses, shots that miss the goal, or routine play. A likely goal is allowed when the exact crossing is unclear but nearby frames support that the ball went in."
+          ],
+          "response": "MATCHED: NONE\nFRAME: NONE\nREASON: NONE",
+          "matched": [],
+          "reasons": {},
+          "timestamps": {},
+          "degenerate": false
+        },
+        {
+          "stage": "overview",
+          "window_seconds": 2.9966333333333353,
+          "frame_count": 3,
+          "prompts": [
+            "Match highlight: Detect a visually supported goal or likely goal, a shot that hits the post or crossbar, or a goalkeeper save/deflection. Briefly identify which event happened. Do not count ordinary passes, crosses, shots that miss the goal, or routine play. A likely goal is allowed when the exact crossing is unclear but nearby frames support that the ball went in."
+          ],
+          "response": "MATCHED: NONE\nFRAME: NONE\nREASON: NONE",
+          "matched": [],
+          "reasons": {},
+          "timestamps": {},
+          "degenerate": false
+        }
+      ]
+    }
+  ],
+  "false_positives": [],
+  "false_negatives": [
+    "goal_01_01m24s"
+  ]
+}

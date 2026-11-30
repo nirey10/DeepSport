@@ -1,0 +1,429 @@
+{
+  "model": "mlx-community/Qwen3-VL-32B-Instruct-4bit",
+  "prompts": {
+    "broad_candidate": "Review the whole 30-second soccer sequence for a candidate goal,\nshot hitting the post/crossbar, or goalkeeper save/deflection. This is a high-recall\nscreen: include a plausible attacking shot toward goal, ball near the goal mouth,\ngoalkeeper save reaction, or an unclear likely goal. The exact crossing/contact need\nnot be visible. Do not count routine play or player/goalkeeper movement without related\nball action. Identify the earliest sampled frame supporting a candidate.\nReturn CANDIDATE: YES/NO, FRAME: number or NONE, EVIDENCE: brief cue.",
+    "evidence_balanced": "Inspect the whole 30-second sequence for a goal, post/crossbar hit,\nor goalkeeper save/deflection. A candidate needs ball movement toward the actual goal\nand nearby visual evidence of entry, frame contact/rebound, or keeper contact/deflection.\nIf the ball is briefly hidden, adjacent frames may support the event. A shot toward goal,\na goalkeeper dive, or player position alone is not enough. Return CANDIDATE: YES only\nwhen this event-specific sequence is plausible; otherwise NO. Give the earliest supporting\nmontage frame and one short reason. Format CANDIDATE: YES/NO; FRAME: number/NONE; EVIDENCE.",
+    "onset_localization": "Search the entire 30-second sequence for a plausible goal,\npost/crossbar impact, or goalkeeper save. Allow an unclear outcome only when ball motion\nand nearby frames support one of these events; do not count a shot attempt by itself.\nWhen you find one, select the earliest frame showing the event sequence, before its later\naftermath. Use the supplied frame-time map and copy the frame number exactly. If only\nroutine play or an unsupported shot is shown, answer NO.\nReturn CANDIDATE: YES/NO; FRAME: number/NONE; EVIDENCE: short cue."
+  },
+  "metrics": {
+    "broad_candidate": {
+      "clips": 6,
+      "tp": 2,
+      "fp": 2,
+      "tn": 1,
+      "fn": 1,
+      "precision": 0.5,
+      "recall": 0.6666666666666666,
+      "f1": 0.5714285714285714,
+      "accuracy": 0.5
+    },
+    "evidence_balanced": {
+      "clips": 6,
+      "tp": 0,
+      "fp": 0,
+      "tn": 3,
+      "fn": 3,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.5
+    },
+    "onset_localization": {
+      "clips": 6,
+      "tp": 0,
+      "fp": 0,
+      "tn": 3,
+      "fn": 3,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.5
+    }
+  },
+  "results": {
+    "broad_candidate": [
+      {
+        "clip_id": "goal_01_01m24s",
+        "label": "positive",
+        "event_type": "goal",
+        "detected": false,
+        "frame_times": [
+          0.0,
+          2.5025,
+          5.5055000000000005,
+          8.008000000000001,
+          10.5105,
+          13.5135,
+          16.016000000000002,
+          18.985633333333332,
+          21.488133333333334,
+          23.990633333333335,
+          26.993633333333335,
+          29.496133333333336
+        ],
+        "answer": "CANDIDATE: NO  \nFRAME: NONE  \nEVIDENCE: No clear attacking shot, ball near goal mouth, goalkeeper save, or deflection is observed in any frame. Players are seen in routine play, moving across the field, but no identifiable goal attempt or near-goal action is present. The ball is not clearly visible in the attacking third or near the goal area in any frame."
+      },
+      {
+        "clip_id": "post_01_03m20s",
+        "label": "positive",
+        "event_type": "shot_hit_post",
+        "detected": true,
+        "frame_times": [
+          0.0,
+          2.5358666666666667,
+          5.538866666666667,
+          8.008000000000001,
+          10.477133333333335,
+          13.480133333333335,
+          15.982633333333336,
+          19.019000000000002,
+          21.5215,
+          23.990633333333335,
+          26.993633333333335,
+          29.496133333333336
+        ],
+        "answer": "CANDIDATE: YES, FRAME: 5, EVIDENCE: Ball appears near goal mouth with players converging, suggesting an attacking play or shot attempt. Goalkeeper is visible and reacting, indicating possible save or shot on target."
+      },
+      {
+        "clip_id": "goal_02_04m50s",
+        "label": "positive",
+        "event_type": "goal",
+        "detected": true,
+        "frame_times": [
+          0.0,
+          2.5025,
+          5.5055000000000005,
+          8.008000000000001,
+          10.5105,
+          13.5135,
+          16.016000000000002,
+          18.985633333333332,
+          21.488133333333334,
+          23.990633333333335,
+          26.993633333333335,
+          29.496133333333336
+        ],
+        "answer": "CANDIDATE: YES, FRAME: 7, EVIDENCE: A player in a light blue jersey is seen near the goal area, appearing to take a shot or make a close attempt toward the goal, with the goalkeeper reacting and moving toward the ball. The ball is near the goal mouth, suggesting an attacking play with potential scoring opportunity."
+      },
+      {
+        "clip_id": "negative_01_00m30s",
+        "label": "negative",
+        "event_type": "none",
+        "detected": true,
+        "frame_times": [
+          0.0,
+          2.5025,
+          5.5055000000000005,
+          8.008000000000001,
+          10.5105,
+          13.5135,
+          16.016000000000002,
+          18.985633333333332,
+          21.488133333333334,
+          23.990633333333335,
+          26.993633333333335,
+          29.496133333333336
+        ],
+        "answer": "CANDIDATE: YES, FRAME: 11, EVIDENCE: A player in blue is seen near the goal line with the ball close to the goal mouth, suggesting an attacking shot or attempt; goalkeeper is not clearly visible but the positioning implies a potential scoring opportunity or save attempt."
+      },
+      {
+        "clip_id": "negative_02_02m00s",
+        "label": "negative",
+        "event_type": "none",
+        "detected": true,
+        "frame_times": [
+          0.0,
+          2.5025,
+          5.5055000000000005,
+          8.008000000000001,
+          10.5105,
+          13.5135,
+          16.016000000000002,
+          18.985633333333332,
+          21.488133333333334,
+          23.990633333333335,
+          26.993633333333335,
+          29.496133333333336
+        ],
+        "answer": "CANDIDATE: YES, FRAME: 10, EVIDENCE: A player in white is seen near the penalty area with the ball, appearing to take a shot or make a forward pass toward the goal, and the goalkeeper is reacting by moving toward the ball, suggesting a potential attacking action near the goal mouth. This is the earliest frame showing a clear goal-directed play."
+      },
+      {
+        "clip_id": "negative_03_03m50s",
+        "label": "negative",
+        "event_type": "none",
+        "detected": false,
+        "frame_times": [
+          0.0,
+          2.5025,
+          5.5055000000000005,
+          8.008000000000001,
+          10.5105,
+          13.5135,
+          16.016000000000002,
+          18.985633333333332,
+          21.488133333333334,
+          23.990633333333335,
+          26.993633333333335,
+          29.496133333333336
+        ],
+        "answer": "CANDIDATE: NO, FRAME: NONE, EVIDENCE: No clear attacking shot, ball near goal mouth, goalkeeper save, or deflection is visible across any frame. The sequence shows general play with players moving across the field, but no ball action near the goal or any indication of a scoring attempt."
+      }
+    ],
+    "evidence_balanced": [
+      {
+        "clip_id": "goal_01_01m24s",
+        "label": "positive",
+        "event_type": "goal",
+        "detected": false,
+        "frame_times": [
+          0.0,
+          2.5025,
+          5.5055000000000005,
+          8.008000000000001,
+          10.5105,
+          13.5135,
+          16.016000000000002,
+          18.985633333333332,
+          21.488133333333334,
+          23.990633333333335,
+          26.993633333333335,
+          29.496133333333336
+        ],
+        "answer": "CANDIDATE: NO; FRAME: NONE; EVIDENCE. There is no visible ball movement toward the goal, no clear contact with the goalpost/crossbar, no goalkeeper save or deflection, and no visual evidence of the ball entering the net or rebounding off the goal structure. The frames show general gameplay with players moving across the field, but no shot on goal or related event is discernible."
+      },
+      {
+        "clip_id": "post_01_03m20s",
+        "label": "positive",
+        "event_type": "shot_hit_post",
+        "detected": false,
+        "frame_times": [
+          0.0,
+          2.5358666666666667,
+          5.538866666666667,
+          8.008000000000001,
+          10.477133333333335,
+          13.480133333333335,
+          15.982633333333336,
+          19.019000000000002,
+          21.5215,
+          23.990633333333335,
+          26.993633333333335,
+          29.496133333333336
+        ],
+        "answer": "CANDIDATE: NO; FRAME: NONE; EVIDENCE. There is no clear visual evidence of the ball entering the goal, hitting the post/crossbar, or being saved/deflected by the goalkeeper. The ball is not visible in any frame near the goal area, and there are no players or goalkeeper actions indicating a shot on target or attempt at a save. The sequence shows general play with players moving across the field, but no goal-related event is plausible."
+      },
+      {
+        "clip_id": "goal_02_04m50s",
+        "label": "positive",
+        "event_type": "goal",
+        "detected": false,
+        "frame_times": [
+          0.0,
+          2.5025,
+          5.5055000000000005,
+          8.008000000000001,
+          10.5105,
+          13.5135,
+          16.016000000000002,
+          18.985633333333332,
+          21.488133333333334,
+          23.990633333333335,
+          26.993633333333335,
+          29.496133333333336
+        ],
+        "answer": "CANDIDATE: NO; FRAME: NONE; EVIDENCE. There is no visible ball movement toward the goal, nor any clear evidence of the ball entering the net, hitting the post/crossbar, or being saved/deflected by the goalkeeper. The frames show general gameplay with players moving across the field, but no shot on goal or goal-related event is visually supported."
+      },
+      {
+        "clip_id": "negative_01_00m30s",
+        "label": "negative",
+        "event_type": "none",
+        "detected": false,
+        "frame_times": [
+          0.0,
+          2.5025,
+          5.5055000000000005,
+          8.008000000000001,
+          10.5105,
+          13.5135,
+          16.016000000000002,
+          18.985633333333332,
+          21.488133333333334,
+          23.990633333333335,
+          26.993633333333335,
+          29.496133333333336
+        ],
+        "answer": "CANDIDATE: NO; FRAME: NONE; EVIDENCE. The sequence shows general gameplay on a soccer field under night lights, with players moving and passing the ball, but there is no visible shot on goal, ball entering the net, contact with the goal frame, or goalkeeper intervention. No frame shows the ball near the goal area or any clear indication of a scoring attempt or defensive save. The ball\u2019s position and movement do not suggest any goal-related event."
+      },
+      {
+        "clip_id": "negative_02_02m00s",
+        "label": "negative",
+        "event_type": "none",
+        "detected": false,
+        "frame_times": [
+          0.0,
+          2.5025,
+          5.5055000000000005,
+          8.008000000000001,
+          10.5105,
+          13.5135,
+          16.016000000000002,
+          18.985633333333332,
+          21.488133333333334,
+          23.990633333333335,
+          26.993633333333335,
+          29.496133333333336
+        ],
+        "answer": "CANDIDATE: NO; FRAME: NONE; EVIDENCE. No visible ball movement toward the goal, no goalkeeper save, deflection, or contact with goalpost/crossbar is observed in any frame. The ball is not clearly tracked near the goal area, and there is no visual evidence of a shot resulting in a goal, rebound, or save."
+      },
+      {
+        "clip_id": "negative_03_03m50s",
+        "label": "negative",
+        "event_type": "none",
+        "detected": false,
+        "frame_times": [
+          0.0,
+          2.5025,
+          5.5055000000000005,
+          8.008000000000001,
+          10.5105,
+          13.5135,
+          16.016000000000002,
+          18.985633333333332,
+          21.488133333333334,
+          23.990633333333335,
+          26.993633333333335,
+          29.496133333333336
+        ],
+        "answer": "CANDIDATE: NO; FRAME: NONE; EVIDENCE. The sequence shows a soccer match at night under bright lights, but there is no visible ball movement toward a goal, no evidence of the ball entering the net, hitting the post or crossbar, nor any goalkeeper save or deflection. Players are seen moving across the field, but no shot on goal or goal-related event is visually confirmed in any frame. The ball is not clearly visible in any frame, and there is no adjacent frame evidence to support a goal or save."
+      }
+    ],
+    "onset_localization": [
+      {
+        "clip_id": "goal_01_01m24s",
+        "label": "positive",
+        "event_type": "goal",
+        "detected": false,
+        "frame_times": [
+          0.0,
+          2.5025,
+          5.5055000000000005,
+          8.008000000000001,
+          10.5105,
+          13.5135,
+          16.016000000000002,
+          18.985633333333332,
+          21.488133333333334,
+          23.990633333333335,
+          26.993633333333335,
+          29.496133333333336
+        ],
+        "answer": "CANDIDATE: NO; FRAME: NONE; EVIDENCE: No clear shot, goal, save, or ball impact on post/crossbar is observed throughout the sequence. Players are engaged in routine play, with no definitive event suggesting a goal attempt with a clear outcome."
+      },
+      {
+        "clip_id": "post_01_03m20s",
+        "label": "positive",
+        "event_type": "shot_hit_post",
+        "detected": false,
+        "frame_times": [
+          0.0,
+          2.5358666666666667,
+          5.538866666666667,
+          8.008000000000001,
+          10.477133333333335,
+          13.480133333333335,
+          15.982633333333336,
+          19.019000000000002,
+          21.5215,
+          23.990633333333335,
+          26.993633333333335,
+          29.496133333333336
+        ],
+        "answer": "CANDIDATE: NO; FRAME: NONE; EVIDENCE: No clear goal, post/crossbar impact, or goalkeeper save is observed. The sequence shows routine play with players moving and passing the ball, but no shot attempt is clearly directed toward the goal, and there is no visible interaction with the goal structure or goalkeeper intervention. The ball motion and player positioning do not support any of the required events."
+      },
+      {
+        "clip_id": "goal_02_04m50s",
+        "label": "positive",
+        "event_type": "goal",
+        "detected": false,
+        "frame_times": [
+          0.0,
+          2.5025,
+          5.5055000000000005,
+          8.008000000000001,
+          10.5105,
+          13.5135,
+          16.016000000000002,
+          18.985633333333332,
+          21.488133333333334,
+          23.990633333333335,
+          26.993633333333335,
+          29.496133333333336
+        ],
+        "answer": "CANDIDATE: NO; FRAME: NONE; EVIDENCE: No clear goal, post/crossbar impact, or goalkeeper save is observed. The sequence shows routine play with players moving across the field, no shot attempts are clearly visible, and there is no indication of a ball hitting the goal frame or being saved."
+      },
+      {
+        "clip_id": "negative_01_00m30s",
+        "label": "negative",
+        "event_type": "none",
+        "detected": false,
+        "frame_times": [
+          0.0,
+          2.5025,
+          5.5055000000000005,
+          8.008000000000001,
+          10.5105,
+          13.5135,
+          16.016000000000002,
+          18.985633333333332,
+          21.488133333333334,
+          23.990633333333335,
+          26.993633333333335,
+          29.496133333333336
+        ],
+        "answer": "CANDIDATE: NO; FRAME: NONE; EVIDENCE: No clear shot on goal, post/crossbar impact, or goalkeeper save is observed. The sequence shows routine play with players moving across the field; no ball trajectory or interaction suggests a goal attempt with a plausible outcome."
+      },
+      {
+        "clip_id": "negative_02_02m00s",
+        "label": "negative",
+        "event_type": "none",
+        "detected": false,
+        "frame_times": [
+          0.0,
+          2.5025,
+          5.5055000000000005,
+          8.008000000000001,
+          10.5105,
+          13.5135,
+          16.016000000000002,
+          18.985633333333332,
+          21.488133333333334,
+          23.990633333333335,
+          26.993633333333335,
+          29.496133333333336
+        ],
+        "answer": "CANDIDATE: NO; FRAME: NONE; EVIDENCE: No clear goal, post/crossbar impact, or goalkeeper save is observed. The sequence shows routine play with players moving the ball across the field; no shot attempt is clearly visible, let alone a definitive outcome."
+      },
+      {
+        "clip_id": "negative_03_03m50s",
+        "label": "negative",
+        "event_type": "none",
+        "detected": false,
+        "frame_times": [
+          0.0,
+          2.5025,
+          5.5055000000000005,
+          8.008000000000001,
+          10.5105,
+          13.5135,
+          16.016000000000002,
+          18.985633333333332,
+          21.488133333333334,
+          23.990633333333335,
+          26.993633333333335,
+          29.496133333333336
+        ],
+        "answer": "CANDIDATE: NO; FRAME: NONE; EVIDENCE: No clear goal, post/crossbar impact, or goalkeeper save is visible; only routine play with players moving across the field under stadium lights. No ball trajectory or interaction near goal area is evident in any frame."
+      }
+    ]
+  }
+}

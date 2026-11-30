@@ -1,0 +1,156 @@
+{
+  "model": "mlx-community/Qwen3-VL-8B-Instruct-bf16",
+  "question": "Review this focused soccer sequence for a goal, a shot hitting the\npost/crossbar, or a goalkeeper save/deflection. This is candidate screening:\ninclude a plausible event if the frames show a shot directed toward the goal and\nsupporting ball or goalkeeper movement, even if the exact result is unclear.\nDo not count an ordinary pass, a shot clearly wide, or player/goalkeeper movement\nwithout a related ball trajectory. A ball briefly hidden near the goal may still\nsupport a candidate when the surrounding frames show the shot and immediate play.\n\nUse the frame-time map. Answer:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / uncertain / none\nFRAME: best evidence frame number, or none\nTIME: copy that frame's timestamp, or none\nEVIDENCE: brief description of the sequence",
+  "results": [
+    {
+      "clip_id": "goal_01_01m24s",
+      "label": "positive",
+      "event_type": "goal",
+      "window_sec": [
+        12.0,
+        18.0
+      ],
+      "frame_times": [
+        12.012,
+        12.512500000000001,
+        13.113100000000001,
+        13.6136,
+        14.1141,
+        14.614600000000001,
+        15.248566666666667,
+        15.749066666666668,
+        16.249566666666666,
+        16.75006666666667,
+        17.384033333333335,
+        17.884533333333334
+      ],
+      "question": "Review this focused soccer sequence for a goal, a shot hitting the\npost/crossbar, or a goalkeeper save/deflection. This is candidate screening:\ninclude a plausible event if the frames show a shot directed toward the goal and\nsupporting ball or goalkeeper movement, even if the exact result is unclear.\nDo not count an ordinary pass, a shot clearly wide, or player/goalkeeper movement\nwithout a related ball trajectory. A ball briefly hidden near the goal may still\nsupport a candidate when the surrounding frames show the shot and immediate play.\n\nUse the frame-time map. Answer:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / uncertain / none\nFRAME: best evidence frame number, or none\nTIME: copy that frame's timestamp, or none\nEVIDENCE: brief description of the sequence",
+      "answer": "CANDIDATE: YES  \nTYPE: goal  \nFRAME: 11  \nTIME: 17.38s  \nEVIDENCE: In frame 11, a player in a yellow jersey is seen near the goal area, and the ball is positioned very close to the goal line, appearing to have crossed it. In frame 12, the ball is no longer visible near the goal, suggesting it has entered the net. The goalkeeper is seen in a reactive position, indicating a shot was taken and likely scored. The sequence shows the ball\u2019s trajectory toward the goal and the immediate aftermath, consistent with a goal being scored."
+    },
+    {
+      "clip_id": "post_01_03m20s",
+      "label": "positive",
+      "event_type": "shot_hit_post",
+      "window_sec": [
+        12.0,
+        18.0
+      ],
+      "frame_times": [
+        12.0,
+        12.479133333333333,
+        13.113100000000001,
+        13.6136,
+        14.1141,
+        14.614600000000001,
+        15.248566666666667,
+        15.749066666666668,
+        16.2162,
+        16.7167,
+        17.384033333333335,
+        17.884533333333334
+      ],
+      "question": "Review this focused soccer sequence for a goal, a shot hitting the\npost/crossbar, or a goalkeeper save/deflection. This is candidate screening:\ninclude a plausible event if the frames show a shot directed toward the goal and\nsupporting ball or goalkeeper movement, even if the exact result is unclear.\nDo not count an ordinary pass, a shot clearly wide, or player/goalkeeper movement\nwithout a related ball trajectory. A ball briefly hidden near the goal may still\nsupport a candidate when the surrounding frames show the shot and immediate play.\n\nUse the frame-time map. Answer:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / uncertain / none\nFRAME: best evidence frame number, or none\nTIME: copy that frame's timestamp, or none\nEVIDENCE: brief description of the sequence",
+      "answer": "CANDIDATE: YES  \nTYPE: uncertain  \nFRAME: 11  \nTIME: 17.38s  \nEVIDENCE: In frame 11, a player in a yellow jersey is positioned near the goal area, and the ball is visible close to the goal line, near the goalpost. The goalkeeper is diving or reacting, suggesting a shot was taken. Subsequent frames (12) show the ball still near the goal area, and the goalkeeper remains engaged, indicating the shot was directed toward the goal. The exact result is unclear \u2014 the ball may have crossed the line, hit the post, or been saved \u2014 but the sequence strongly supports a shot on goal with immediate goalkeeper reaction."
+    },
+    {
+      "clip_id": "goal_02_04m50s",
+      "label": "positive",
+      "event_type": "goal",
+      "window_sec": [
+        12.0,
+        18.0
+      ],
+      "frame_times": [
+        12.012,
+        12.512500000000001,
+        13.113100000000001,
+        13.6136,
+        14.1141,
+        14.614600000000001,
+        15.248566666666667,
+        15.749066666666668,
+        16.249566666666666,
+        16.75006666666667,
+        17.384033333333335,
+        17.884533333333334
+      ],
+      "question": "Review this focused soccer sequence for a goal, a shot hitting the\npost/crossbar, or a goalkeeper save/deflection. This is candidate screening:\ninclude a plausible event if the frames show a shot directed toward the goal and\nsupporting ball or goalkeeper movement, even if the exact result is unclear.\nDo not count an ordinary pass, a shot clearly wide, or player/goalkeeper movement\nwithout a related ball trajectory. A ball briefly hidden near the goal may still\nsupport a candidate when the surrounding frames show the shot and immediate play.\n\nUse the frame-time map. Answer:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / uncertain / none\nFRAME: best evidence frame number, or none\nTIME: copy that frame's timestamp, or none\nEVIDENCE: brief description of the sequence",
+      "answer": "CANDIDATE: YES  \nTYPE: goal  \nFRAME: 11  \nTIME: 17.38s  \nEVIDENCE: In frame 11, a player in blue is seen striking the ball toward the goal. The ball is visible in mid-flight, heading toward the goalmouth. In frame 12, the ball is no longer visible near the goal, and a goalkeeper in dark gear is seen diving toward the goal line, suggesting the ball has entered the net or been deflected. The sequence shows a clear shot attempt with follow-up goalkeeper reaction, consistent with a goal being scored."
+    },
+    {
+      "clip_id": "negative_01_00m30s",
+      "label": "negative",
+      "event_type": "none",
+      "window_sec": [
+        12.0,
+        18.0
+      ],
+      "frame_times": [
+        12.012,
+        12.512500000000001,
+        13.113100000000001,
+        13.6136,
+        14.1141,
+        14.614600000000001,
+        15.248566666666667,
+        15.749066666666668,
+        16.249566666666666,
+        16.75006666666667,
+        17.384033333333335,
+        17.884533333333334
+      ],
+      "question": "Review this focused soccer sequence for a goal, a shot hitting the\npost/crossbar, or a goalkeeper save/deflection. This is candidate screening:\ninclude a plausible event if the frames show a shot directed toward the goal and\nsupporting ball or goalkeeper movement, even if the exact result is unclear.\nDo not count an ordinary pass, a shot clearly wide, or player/goalkeeper movement\nwithout a related ball trajectory. A ball briefly hidden near the goal may still\nsupport a candidate when the surrounding frames show the shot and immediate play.\n\nUse the frame-time map. Answer:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / uncertain / none\nFRAME: best evidence frame number, or none\nTIME: copy that frame's timestamp, or none\nEVIDENCE: brief description of the sequence",
+      "answer": "CANDIDATE: YES  \nTYPE: uncertain  \nFRAME: 11  \nTIME: 17.38s  \nEVIDENCE: In frame 11, a player in a yellow jersey is positioned near the goal area, appearing to have just taken a shot or passed the ball toward the goal. The goalkeeper is diving or moving toward the ball's likely trajectory, and the ball is visible near the goal line, partially obscured by the player\u2019s body. The surrounding frames (10 and 12) show the ball still near the goal area with the goalkeeper in motion, suggesting a shot was taken and the outcome is unclear\u2014possibly a goal, a save, or a deflection. The ball\u2019s exact result is not visible, but the sequence supports a shot directed at the goal with immediate goalkeeper response."
+    },
+    {
+      "clip_id": "negative_02_02m00s",
+      "label": "negative",
+      "event_type": "none",
+      "window_sec": [
+        12.0,
+        18.0
+      ],
+      "frame_times": [
+        12.012,
+        12.512500000000001,
+        13.113100000000001,
+        13.6136,
+        14.1141,
+        14.614600000000001,
+        15.248566666666667,
+        15.749066666666668,
+        16.249566666666666,
+        16.75006666666667,
+        17.384033333333335,
+        17.884533333333334
+      ],
+      "question": "Review this focused soccer sequence for a goal, a shot hitting the\npost/crossbar, or a goalkeeper save/deflection. This is candidate screening:\ninclude a plausible event if the frames show a shot directed toward the goal and\nsupporting ball or goalkeeper movement, even if the exact result is unclear.\nDo not count an ordinary pass, a shot clearly wide, or player/goalkeeper movement\nwithout a related ball trajectory. A ball briefly hidden near the goal may still\nsupport a candidate when the surrounding frames show the shot and immediate play.\n\nUse the frame-time map. Answer:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / uncertain / none\nFRAME: best evidence frame number, or none\nTIME: copy that frame's timestamp, or none\nEVIDENCE: brief description of the sequence",
+      "answer": "CANDIDATE: YES  \nTYPE: uncertain  \nFRAME: 7  \nTIME: 15.25s  \nEVIDENCE: In frame 7, a player in a yellow jersey is seen in the act of striking the ball toward the goal. The ball is visible in mid-flight near the goal area, and the goalkeeper is positioned to react, suggesting a shot attempt. Subsequent frames (8-11) show the ball continuing toward or near the goal area, with the goalkeeper making a diving motion \u2014 but the ball\u2019s final trajectory or outcome is unclear due to limited visibility. This sequence supports a candidate shot directed toward the goal with associated goalkeeper movement, making the result uncertain."
+    },
+    {
+      "clip_id": "negative_03_03m50s",
+      "label": "negative",
+      "event_type": "none",
+      "window_sec": [
+        12.0,
+        18.0
+      ],
+      "frame_times": [
+        12.012,
+        12.512500000000001,
+        13.113100000000001,
+        13.6136,
+        14.1141,
+        14.614600000000001,
+        15.248566666666667,
+        15.749066666666668,
+        16.249566666666666,
+        16.75006666666667,
+        17.384033333333335,
+        17.884533333333334
+      ],
+      "question": "Review this focused soccer sequence for a goal, a shot hitting the\npost/crossbar, or a goalkeeper save/deflection. This is candidate screening:\ninclude a plausible event if the frames show a shot directed toward the goal and\nsupporting ball or goalkeeper movement, even if the exact result is unclear.\nDo not count an ordinary pass, a shot clearly wide, or player/goalkeeper movement\nwithout a related ball trajectory. A ball briefly hidden near the goal may still\nsupport a candidate when the surrounding frames show the shot and immediate play.\n\nUse the frame-time map. Answer:\nCANDIDATE: YES or NO\nTYPE: goal / post-crossbar / goalkeeper-save / uncertain / none\nFRAME: best evidence frame number, or none\nTIME: copy that frame's timestamp, or none\nEVIDENCE: brief description of the sequence",
+      "answer": "CANDIDATE: YES  \nTYPE: uncertain  \nFRAME: 11  \nTIME: 17.38s  \nEVIDENCE: In frame 11, a player near the goal area appears to have just taken a shot or passed the ball toward the goal. The ball is not clearly visible in the frame, but the player\u2019s posture and position suggest a shot attempt. In the surrounding frames (10 and 12), the ball is still near the goal area, and the goalkeeper is positioned to react. The ball\u2019s trajectory is not fully clear, but the sequence supports a shot directed toward the goal with potential for a goal, post, or save."
+    }
+  ]
+}

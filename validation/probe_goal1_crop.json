@@ -1,0 +1,14 @@
+{
+  "clip_id": "goal_01_01m24s",
+  "model": "mlx-community/Qwen3-VL-32B-Instruct-4bit",
+  "event_type": "goal",
+  "window_sec": [
+    13.5,
+    16.5
+  ],
+  "sample_fps": 8.0,
+  "model_frames": 12,
+  "crop": "0.55,0.25,1,0.8",
+  "question": "Do these frames show a goal or likely goal? Look carefully at the goal mouth and the sequence. The ball may be small; allow nearby player and goalkeeper positions to support a likely goal, but distinguish a goal from a save or a shot that misses. Answer YES, NO, or UNCERTAIN, then give brief visual evidence.",
+  "answer": "**NO**\n\n**Visual Evidence:**  \nAcross frames 1\u201312, there is no clear indication that the ball has entered the goal. The action centers around the penalty area, with players in yellow and blue/white jerseys contesting the ball. In frame 7, a player in yellow appears to take a shot, and by frame 8, a player in yellow is on the ground near the goal line, possibly having fallen after the shot or a tackle. However, the ball is not visible near the goal mouth in any frame, and no goalkeeper is seen making a save or reacting to a shot that went in. The positioning of players does not suggest a goal: there is no visible celebration, no goalkeeper diving in vain, and no ball crossing the line. The sequence appears to show a shot that either was blocked, went wide, or was saved, but there is no visual confirmation of the ball entering the net. Hence, the outcome is not a goal.\n\n**Answer: NO**"
+}
